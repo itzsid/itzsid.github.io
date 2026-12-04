@@ -1,0 +1,225 @@
+%-------------------------------------------------------------------------------
+% Siddharth Choudhary — Résumé
+% Compile with XeLaTeX or Tectonic:  tectonic resume.tex
+%-------------------------------------------------------------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[letterpaper,top=0.5in,bottom=0.55in,left=0.65in,right=0.65in]{geometry}
+\usepackage{XCharter}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+%------------------------------ colours & links -------------------------------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{rulegray}{HTML}{C9CED6}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\urlstyle{same}
+
+%------------------------------ page layout -----------------------------------
+\raggedright
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize\color{muted}Siddharth Choudhary \enspace·\enspace \thepage\,/\,\pageref*{LastPage}}
+
+%------------------------------ section style ---------------------------------
+\titleformat{\section}
+  {\color{accent}\normalsize\bfseries\scshape\large}
+  {}{0em}{}
+  [{\color{rulegray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+\titleformat{\subsection}{\color{muted}\small\bfseries\scshape}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+
+%------------------------------ lists -----------------------------------------
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,parsep=0pt,topsep=1.5pt,label={\color{accent}\scriptsize\raisebox{0.15ex}{$\bullet$}}}
+
+%------------------------------ custom commands -------------------------------
+% \employer{Company}{Location}{Overall dates}
+\newcommand{\employer}[3]{%
+  \vspace{3pt}%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\bfseries #1}\ {\small\color{muted}· #2} & {\small\color{muted}#3}
+  \end{tabularx}\par\vspace{1pt}}
+
+% \role{Title}{Team}{Dates}
+\newcommand{\role}[3]{%
+  \vspace{1pt}%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\itshape #1}\if\relax\detokenize{#2}\relax\else{\small\color{muted}\ — #2}\fi & {\small\itshape\color{muted}#3}
+  \end{tabularx}\par}
+
+% \proj{Project}{Description}
+\newcommand{\proj}[2]{\item {\bfseries #1.}\ #2}
+
+% \pub{Title}{Venue}{Note}
+\newcommand{\pub}[3]{%
+  \item \begin{tabularx}{\linewidth}[t]{@{}L r@{}}
+    #1 & \hspace{1em}{\small\bfseries #2}\if\relax\detokenize{#3}\relax\else{\small\color{muted}\ · #3}\fi
+  \end{tabularx}}
+
+\newcommand{\sep}{\enspace{\color{rulegray}|}\enspace}
+
+%===============================================================================
+\begin{document}
+
+%------------------------------ header ----------------------------------------
+\begin{center}
+  {\fontsize{24}{28}\selectfont\bfseries\color{accent} Siddharth Choudhary}\\[4pt]
+  {\small Research Scientist \sep Multimodal Foundation Models \sep Robot Learning \sep 3D Vision \& SLAM}\\[3pt]
+  {\small
+    \href{mailto:itzsid@gmail.com}{itzsid@gmail.com} \sep
+    +1-404-519-2452 \sep
+    \href{https://itzsid.github.io}{itzsid.github.io} \sep
+    \href{https://scholar.google.com/citations?user=A9HxcJ8AAAAJ}{Google Scholar} {\color{muted}(1,772 citations, h-index 16)}}
+\end{center}
+\vspace{-2pt}
+
+%------------------------------ summary ---------------------------------------
+\section{Summary}
+Research scientist with 15 years spanning SLAM, 3D vision, augmented reality, and large-scale multimodal
+foundation models. Tech lead for multimodal pre-training of Amazon Nova 1.0 and 2.0, shipped at AWS re:Invent 2024
+and 2025. Now training large-scale world action models for robotics at Luma AI. CS Ph.D. from Georgia Tech;
+publications in CVPR, ECCV, ICRA, IROS, IJRR, and Nature Digital Medicine.
+
+%------------------------------ experience ------------------------------------
+\section{Experience}
+
+\employer{Luma AI}{San Francisco Bay Area, CA}{2026 -- Present}
+\role{Research Scientist}{\href{https://lumalabs.ai/news/luma-open-physical-ai-lab}{Open Physical AI Lab (OPAL)}}{}
+\begin{itemize}
+  \proj{World Action Models for Robotics}{Core contributor to pre-training and post-training of Luma's large-scale, generalizable world action models for robotics; state-of-the-art results to be released in Q1~2027.}
+\end{itemize}
+
+\employer{Amazon}{San Francisco Bay Area, CA}{Aug 2020 -- 2026}
+\role{Principal Applied Scientist}{Amazon AGI}{Apr 2025 -- 2026}
+\begin{itemize}
+  \proj{Amazon Nova 2.0 Lite}{Multimodal tech lead; owned the native multimodal pre-training recipe integrating vision, speech, and language understanding at scale. Outperforms Claude Haiku 4.5 on 13 of 15 benchmarks. Launched at AWS re:Invent 2025.}
+  \proj{Amazon Nova 2.0 Omni}{Led the unified multimodal architecture and recipe adding native image generation to text, vision, and speech understanding; designed pre-training that enables generation while preserving performance across all input modalities. Launched at AWS re:Invent 2025.}
+\end{itemize}
+
+\role{Senior Applied Scientist}{Amazon AGI}{Jan 2024 -- Apr 2025}
+\begin{itemize}
+  \proj{Amazon Nova 1.0}{Tech lead on multimodal pre-training; developed the image and video pre-training recipes for the Nova foundation models. State-of-the-art results against Claude 3 Haiku and Gemini 1.5 Pro on multimodal understanding benchmarks. Launched at AWS re:Invent 2024.}
+\end{itemize}
+
+\role{Senior Applied Scientist}{AWS AI Labs}{May 2023 -- Jan 2024}
+\begin{itemize}
+  \proj{Large Vision-Language Model}{Built a multimodal model pairing a 1.8B ViT with a 100B-parameter LLM, outperforming leading open-source models on 12 benchmarks; designed the 3-stage pre-training recipe in 1.5 months.}
+  \proj{Hallucination Control}{Developed M3ID, a training-free decoding method that reduces VLM hallucinations by up to 28\%. Published at CVPR 2024 and featured in the AWS keynote at CVPR; mentored an intern on visual grounding.}
+\end{itemize}
+
+\role{Senior Applied Scientist}{Lab126 (Halo)}{Aug 2020 -- May 2023}
+\begin{itemize}
+  \proj{Halo Body}{Developed MeasureNet, a CNN that predicts body measurements and waist-to-hip ratio from smartphone photos with 2$\times$ the accuracy of prior state of the art, trained entirely on synthetic data to avoid privacy concerns. Published in Nature Digital Medicine (2023); multiple patents.}
+  \proj{Halo Fitness}{Built transformer models for fitness activity understanding, including on-device real-time rep counting and form-error detection. Best Paper Award, Amazon Computer Vision Conference 2023.}
+\end{itemize}
+
+\employer{Magic Leap}{Sunnyvale, CA}{Oct 2017 -- Sep 2020}
+\role{Principal Computer Vision Researcher / Engineer}{}{}
+\begin{itemize}
+  \proj{3D Object Recognition in the AR Cloud}{Lead architect and developer of a multi-user, scalable 3D object recognition system shipped on Magic Leap One (ML-19); built the full pipeline from scratch with a low memory footprint, scaling to many concurrent users. CVPR 2020 AR/VR Workshop; patents filed.}
+  \proj{Learned Keyframe Selection for SLAM}{Designed a PointNet-based frame embedding that improved localization recall by 10--30\% and cut memory by 75\% versus Bag-of-Words.}
+  \proj{SLAM Research Infrastructure}{Built scalable tooling to extract data and ground truth from every SLAM pipeline stage, enabling ML training and evaluation for SLAM research.}
+\end{itemize}
+
+\employer{Georgia Institute of Technology}{Atlanta, GA}{Aug 2012 -- Aug 2017}
+\role{Graduate Research Assistant}{Institute for Robotics and Intelligent Machines}{}
+\begin{itemize}
+  \proj{Distributed Object-based SLAM}{Developed distributed Gauss-Seidel algorithms for multi-robot trajectory estimation with minimal communication, extended to object-level semantic maps. Published in IJRR, ICRA, and IROS; 600+ citations.}
+  \proj{Memory-efficient SLAM}{Exactly sparse SLAM using multi-block ADMM to enforce consistency among subgraphs.}
+\end{itemize}
+
+\employer{IIIT Hyderabad}{Hyderabad, India}{Aug 2010 -- Aug 2012}
+\role{Research Assistant}{Center for Visual Information Technology}{}
+\begin{itemize}
+  \proj{GPU Bundle Adjustment}{Hybrid CPU--GPU sparse bundle adjustment, 30--40$\times$ faster than CPU on up to 500 images.}
+  \proj{Visibility Probability Structure}{Point--camera visibility as conditional probabilities for image localization.}
+\end{itemize}
+
+%------------------------------ education -------------------------------------
+\section{Education}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+  {\bfseries Ph.D., Computer Science}, Georgia Institute of Technology {\small\color{muted}· GPA 3.84 · Thesis: \emph{Distributed Object-Based SLAM}} & {\small\color{muted}2012 -- 2017} \\[1pt]
+  {\bfseries M.S., Computer Science}, IIIT Hyderabad {\small\color{muted}· GPA 10.0/10.0} & {\small\color{muted}2010 -- 2012} \\[1pt]
+  {\bfseries B.Tech.\ (Honors), Computer Science}, IIIT Hyderabad {\small\color{muted}· GPA 8.28/10.0} & {\small\color{muted}2006 -- 2010} \\
+\end{tabularx}
+
+%------------------------------ publications ----------------------------------
+\section{Selected Publications}
+\begingroup\small\setlist[itemize]{itemsep=0.5pt,leftmargin=1.1em,label={\color{accent}\scriptsize\raisebox{0.15ex}{$\bullet$}}}
+
+\subsection{Multimodal Foundation Models}
+\begin{itemize}
+  \pub{Mural: Transferring LLM Knowledge to Image Generation via Mixture-of-Transformers}{arXiv 2026}{2 cites}
+  \pub{Amazon Nova 2: Multimodal Reasoning and Generation Models}{AWS re:Invent 2025}{21 cites}
+  \pub{Amazon Nova Premier: Technical Report and Model Card}{Amazon 2025}{16 cites}
+  \pub{The Amazon Nova Family of Models: Technical Report and Model Card}{AWS re:Invent 2024}{88 cites}
+  \pub{Multi-Modal Hallucination Control by Visual Information Grounding}{CVPR 2024}{410 cites}
+  \pub{RAVEN: Multitask Retrieval Augmented Vision-Language Learning}{arXiv 2024}{16 cites}
+\end{itemize}
+
+\subsection{3D Vision, Humans \& AR}
+\begin{itemize}
+  \pub{SplatArmor: Articulated Gaussian Splatting for Animatable Humans from Monocular RGB Videos}{arXiv 2023}{56 cites}
+  \pub{Development and Validation of an Accurate Smartphone Application for Measuring Waist-to-Hip Circumference Ratio}{Nature Digital Medicine 2023}{14 cites}
+  \pub{Mesh Strikes Back: Fast and Efficient Human Reconstruction from RGB Videos}{arXiv 2023}{4 cites}
+  \pub{Multi-task Transformer for Real-Time Fitness Activity Understanding from Videos}{Amazon CV Conf.\ 2023}{Best Paper}
+  \pub{Multiuser, Scalable 3D Object Detection in the AR Cloud}{CVPR-W 2020}{4 cites}
+  \pub{CPU and/or GPU: Revisiting the GPU vs.\ CPU Myth}{arXiv 2013}{15 cites}
+  \pub{Visibility Probability Structure from SfM Datasets and Applications}{ECCV 2012}{91 cites}
+  \pub{Geometry Directed Browser for Personal Photographs}{ICVGIP 2012}{2 cites}
+  \pub{Practical Time Bundle Adjustment for 3D Reconstruction on the GPU}{ECCV-W 2010}{52 cites}
+\end{itemize}
+
+\subsection{Robotics \& SLAM}
+\begin{itemize}
+  \pub{Data-Efficient Decentralized Visual SLAM}{ICRA 2018}{315 cites}
+  \pub{Distributed Mapping with Privacy and Communication Constraints: Lightweight Algorithms and Object-based Models}{IJRR 2017}{194 cites}
+  \pub{Multi Robot Object-based SLAM}{ISER 2016}{48 cites}
+  \pub{Active Planning based Extrinsic Calibration of Exteroceptive Sensors in Unknown Environments}{IROS 2016}{4 cites}
+  \pub{Distributed Trajectory Estimation with Privacy and Communication Constraints: A Two-Stage Distributed Gauss-Seidel Approach}{ICRA 2016}{66 cites}
+  \pub{Information-based Reduced Landmark SLAM}{ICRA 2015}{69 cites}
+  \pub{Exactly Sparse Memory Efficient SLAM using the Multi-Block Alternating Direction Method of Multipliers}{IROS 2015}{37 cites}
+  \pub{SLAM with Object Discovery, Modeling and Mapping}{IROS 2014}{72 cites}
+  \pub{Object Guided Autonomous Exploration for Mobile Robots in Indoor Environments}{SPIE 2014}{}
+\end{itemize}
+
+%------------------------------ patents ---------------------------------------
+\section{Patents}
+\begin{itemize}
+  \pub{Regional Body Composition from Two-Dimensional Color Body Images}{US 12,594,030}{2026}
+  \pub{Scene Understanding Using Occupancy Grids}{US 12,444,136}{2025}
+  \pub{Body Dimensions from Two-Dimensional Body Images}{US 11,861,860}{2024 · 7 cites}
+  \pub{Scalable Three-Dimensional Object Recognition in a Cross Reality System}{US 11,257,300}{2022}
+  \pub{Cross Reality System}{US 11,227,435}{2022 · 94 cites}
+\end{itemize}
+
+\endgroup
+%------------------------------ service ---------------------------------------
+\section{Professional Service}
+\begin{itemize}
+  \item {\bfseries Conference reviewer:} NeurIPS, AAAI, CVPR, ICCV, ECCV, BMVC, 3DV (since 2020); ICRA, IROS (since 2014)
+  \item {\bfseries Journal reviewer:} IEEE T-RO, IEEE RA-L, IJRR
+  \item {\bfseries Program committee:} RSS 2016 \sep {\bfseries Organizer:} Tutorial on Perception at Magic Leap, CVPR 2019
+\end{itemize}
+
+%------------------------------ skills ----------------------------------------
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  {\bfseries Languages \& infra} & \hspace{1em}Python, C++, CUDA, JavaScript, Shell \sep AWS, Docker, Kubernetes \\
+  {\bfseries ML / AI} & \hspace{1em}PyTorch, Megatron-LM, DeepSpeed, Hugging Face Transformers, NumPy, SciPy \\
+\end{tabularx}
+
+\end{document}
