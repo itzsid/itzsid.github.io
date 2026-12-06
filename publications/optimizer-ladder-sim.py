@@ -4,23 +4,29 @@ Offline simulation behind the optimizer-ladder.html speedrun-ladder widgets, on 
 deep MLP teacher->student (every parameter is a weight matrix — the natural
 habitat for the matrix-aware optimizers).
 
-We record TRAIN loss vs step for the optimizers, best learning rate by lowest
-final loss. This is an optimization-SPEED comparison. The broad shape is the one
+We record TRAIN loss vs step for the optimizers. The page races them to a target
+loss (3% of the initial loss), so each optimizer's learning rate is tuned for that
+metric: a quarter-decade grid, scored by mean steps-to-target over three
+minibatch seeds (an lr whose runs don't all reach the target is ranked after
+those that do, by final loss). The plotted curve is seed 1 at the chosen lr. This is an
+optimization-SPEED comparison. The broad shape is the one
 the chapters describe (SGD slowest, matrix-aware fastest); close neighbours such
-as momentum vs AdamW are within seed noise on a network this small. (A small
+as Muon vs Shampoo are within seed noise on a network this small. (A small
 quadratic can't show even the broad shape — momentum is near-optimal on
 quadratics — so the network has to be genuinely deep.) Weight decay is off, so
 Adam and AdamW take identical steps and the page carries a single adaptive rung
 (AdamW); AdamW's real edge is generalization, which a training-speed chart can't
 show.
 
-Every trial (each optimizer, each lr) uses a freshly seeded batch RNG, so all
-runs see the identical minibatch sequence and the output is reproducible.
+Every trial (each optimizer, each lr) uses a freshly seeded batch RNG, so for a
+given seed all runs see the identical minibatch sequence and the output is
+reproducible.
 
 MuonH keeps each matrix at its initial Frobenius norm R = ||W0||_F, as the essay
 describes. This MLP has no normalization layers, so weight scale matters and the
 fixed radius is a real handicap here; MuonH's premise (scale invariance under
-RMSNorm) is not met by this toy.
+RMSNorm) is not met by this toy. With a small enough lr it still races well;
+what the fixed radius costs is final loss, not speed to the target.
 
 One small network, not a benchmark — rankings are problem-dependent. Real
 wall-clock records live in modded-nanogpt.
@@ -30,6 +36,7 @@ Emits:  optimizer-ladder-data.json
 """
 import json
 import warnings
+from multiprocessing import Pool
 import numpy as np
 
 warnings.filterwarnings('ignore', category=RuntimeWarning, message='.*matmul.*')
@@ -127,44 +134,72 @@ def lr_sched(lr, t, T, warmup=0.1, decay=0.2):
         return lr
     return lr * 0.5 * (1 + np.cos(np.pi * (fr - (1 - decay)) / decay))
 
-def run_train_ladder():
+TARGET = 0.03                 # relative train loss the page races to
+SEEDS = (1, 2, 3)              # minibatch seeds averaged when choosing lr
+N, BATCH, T = 2048, 128, 4000
+
+def problem():
     rng = np.random.default_rng(0)
     teacher = init_net(rng, 1.2)
-    N, BATCH, T = 2048, 128, 4000
     X = rng.standard_normal((N, DIMS[0])); Y, _ = forward(teacher, X)
     W0 = init_net(rng, 1.0); R0 = [np.linalg.norm(w) for w in W0]   # MuonH radius = ||W0||_F, the student's own init norm
-    init_loss = mse(W0, X, Y)
-    GRID = {'sgd': [3e-2, 1e-1, 3e-1, 1.0, 3.0], 'momentum': [1e-2, 3e-2, 1e-1, 3e-1, 1.0],
-            'adam': [1e-3, 3e-3, 1e-2, 3e-2, 1e-1], 'adamw': [1e-3, 3e-3, 1e-2, 3e-2, 1e-1],
-            'signsgd': [3e-4, 1e-3, 3e-3, 1e-2, 3e-2], 'lion': [1e-4, 3e-4, 1e-3, 3e-3, 1e-2],
-            'muon': [1e-3, 3e-3, 1e-2, 3e-2, 1e-1], 'shampoo': [1e-3, 3e-3, 1e-2, 3e-2, 1e-1],
-            'muonh': [3e-3, 1e-2, 3e-2, 1e-1, 3e-1]}
-    order = ['sgd', 'momentum', 'adam', 'adamw', 'signsgd', 'lion', 'muon', 'shampoo', 'muonh']
-    def trial(kind, lr):
-        # Fresh, identically seeded batch RNG per trial: every optimizer and every lr sees the
-        # exact same minibatch sequence, and a diverged trial can't shift later trials' batches.
-        brng = np.random.default_rng(1)
-        W = [w.copy() for w in W0]; st = [dict() for _ in W]; losses = []
-        for t in range(T):
-            lr_t = lr_sched(lr, t, T)
-            idx = brng.integers(0, N, BATCH)
-            grads = grads_on(W, X[idx], Y[idx])
-            for j, g in enumerate(grads):
-                step_opt(kind, W, st, g, j, lr_t, t, 0.0, R0)
-            losses.append(mse(W, X, Y))
-            if not all(np.isfinite(w).all() for w in W):
-                losses += [losses[-1]] * (T - len(losses)); break
-        return np.array(losses)
+    return X, Y, W0, R0, mse(W0, X, Y)
+
+def qdec(lo, hi):
+    """Quarter-decade grid from 10^lo to 10^hi (exponents in quarters)."""
+    return [float(f'{10 ** (k / 4):.3g}') for k in range(lo, hi + 1)]
+
+GRID = {'sgd': qdec(-6, 2), 'momentum': qdec(-9, 0), 'adamw': qdec(-14, -4),
+        'signsgd': qdec(-17, -6), 'lion': qdec(-19, -8),
+        'muon': qdec(-12, -4), 'shampoo': qdec(-12, -4), 'muonh': qdec(-13, -2)}
+ORDER = ['sgd', 'momentum', 'adam', 'adamw', 'signsgd', 'lion', 'muon', 'shampoo', 'muonh']
+
+def trial(args):
+    kind, lr, seed = args
+    X, Y, W0, R0, init_loss = problem()
+    # Fresh, identically seeded batch RNG per trial: every optimizer and every lr sees the
+    # exact same minibatch sequence, and a diverged trial can't shift later trials' batches.
+    brng = np.random.default_rng(seed)
+    W = [w.copy() for w in W0]; st = [dict() for _ in W]; losses = []
+    for t in range(T):
+        lr_t = lr_sched(lr, t, T)
+        idx = brng.integers(0, N, BATCH)
+        grads = grads_on(W, X[idx], Y[idx])
+        for j, g in enumerate(grads):
+            step_opt(kind, W, st, g, j, lr_t, t, 0.0, R0)
+        losses.append(mse(W, X, Y))
+        if not all(np.isfinite(w).all() for w in W):
+            losses += [np.inf] * (T - len(losses)); break
+    return kind, lr, seed, np.array(losses) / init_loss
+
+def steps_to_target(v):
+    hit = np.nonzero(v <= TARGET)[0]
+    return int(hit[0]) if len(hit) else None
+
+def run_train_ladder():
+    jobs = [(k, lr, sd) for k in GRID for lr in GRID[k] for sd in SEEDS]
+    with Pool() as pool:
+        res = pool.map(trial, jobs)
     runs = {}
-    for kind in order:
+    for kind in GRID:
         best = None
         for lr in GRID[kind]:
-            v = trial(kind, lr); fin = float(np.min(v[-50:]))
-            if best is None or fin < best[0]: best = (fin, lr, v)
-        fin, lr, v = best
-        runs[kind] = {'lr': lr, 'curve': downsample(v / init_loss, T), 'final_rel': round(fin / init_loss, 7)}
-        print(f"[train] {kind:9s} lr={lr:<7} final_rel={fin/init_loss:.4g}")
-    json.dump({'meta': {'T': T, 'dims': DIMS, 'metric': 'train_loss'}, 'order': order, 'runs': runs},
+            vs = {sd: v for k, l, sd, v in res if k == kind and l == lr}
+            hits = [steps_to_target(v) for v in vs.values()]
+            fin = float(np.mean([np.min(v[-50:]) for v in vs.values()]))
+            # all seeds reach the target -> rank by mean steps; otherwise rank after them by final loss
+            score = (0, float(np.mean(hits))) if all(h is not None for h in hits) else (1, fin)
+            if best is None or score < best[0]: best = (score, lr, vs[1])
+        score, lr, v = best
+        if lr in (GRID[kind][0], GRID[kind][-1]):
+            print(f"  warning: {kind} best lr {lr} is at the edge of its grid")
+        runs[kind] = {'lr': lr, 'curve': downsample(v, T), 'final_rel': round(float(np.min(v[-50:])), 7),
+                      'steps_to_target': steps_to_target(v)}
+        print(f"[train] {kind:9s} lr={lr:<7} mean_steps={score[1] if score[0] == 0 else 'n/a'} "
+              f"seed1_steps={steps_to_target(v)} final_rel={np.min(v[-50:]):.4g}")
+    runs['adam'] = dict(runs['adamw'])   # wd=0: Adam and AdamW take identical steps
+    json.dump({'meta': {'T': T, 'dims': DIMS, 'metric': 'train_loss', 'target': TARGET, 'seeds': list(SEEDS)},
+               'order': ORDER, 'runs': {k: runs[k] for k in ORDER}},
               open('optimizer-ladder-data.json', 'w'), indent=0)
     print("wrote optimizer-ladder-data.json")
 
