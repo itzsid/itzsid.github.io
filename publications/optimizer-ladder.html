@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Genealogy of Optimizers: From SGD and Adam to Muon and Shampoo</title>
+<title>From SGD to Muon: How Each Optimizer Fixes the Last</title>
 <meta name="description" content="An interactive, illustrated guide to neural-network optimizers: SGD, momentum, AdaGrad, RMSProp, Adam, AdamW, SignSGD, Lion, Muon, Shampoo and MuonH, and how each fixes a problem in the last.">
 <!-- Google Scholar / Highwire citation metadata -->
-<meta name="citation_title" content="A Genealogy of Optimizers">
+<meta name="citation_title" content="From SGD to Muon: How Each Optimizer Fixes the Last">
 <meta name="citation_author" content="Siddharth Choudhary">
-<meta name="citation_author" content="Claude (Anthropic)">
 <meta name="citation_publication_date" content="2026/05/11">
 <meta name="citation_online_date" content="2026/05/11">
 <meta name="citation_pdf_url" content="https://itzsid.github.io/publications/optimizer-ladder.pdf">
@@ -651,7 +650,7 @@ footer.post-footer {
   <link rel="canonical" href="https://itzsid.github.io/publications/optimizer-ladder.html">
   <meta name="author" content="Siddharth Choudhary">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="A Genealogy of Optimizers: From SGD and Adam to Muon and Shampoo">
+  <meta property="og:title" content="From SGD to Muon: How Each Optimizer Fixes the Last">
   <meta property="og:description" content="An interactive, illustrated guide to neural-network optimizers: SGD, momentum, AdaGrad, RMSProp, Adam, AdamW, SignSGD, Lion, Muon, Shampoo and MuonH, and how each fixes a problem in the last.">
   <meta property="og:url" content="https://itzsid.github.io/publications/optimizer-ladder.html">
   <meta property="og:image" content="https://itzsid.github.io/images/notes/optimizers-og.jpg">
@@ -664,7 +663,7 @@ footer.post-footer {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://itzsid.github.io/images/notes/optimizers-og.jpg">
   <meta name="twitter:creator" content="@siddharth0708">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "A Genealogy of Optimizers", "name": "A Genealogy of Optimizers: From SGD and Adam to Muon and Shampoo", "description": "An interactive, illustrated guide to neural-network optimizers: SGD, momentum, AdaGrad, RMSProp, Adam, AdamW, SignSGD, Lion, Muon, Shampoo and MuonH, and how each fixes a problem in the last.", "url": "https://itzsid.github.io/publications/optimizer-ladder.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://itzsid.github.io/publications/optimizer-ladder.html"}, "author": [{"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}, {"@type": "Organization", "name": "Claude (Anthropic)"}], "publisher": {"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}, "image": {"@type": "ImageObject", "url": "https://itzsid.github.io/images/notes/optimizers-og.jpg", "width": 1200, "height": 750}, "datePublished": "2026-05-11", "dateModified": "2026-11-20", "inLanguage": "en", "isAccessibleForFree": true, "keywords": "neural network optimizers, deep learning optimization, SGD, momentum, AdaGrad, RMSProp, Adam, AdamW, SignSGD, Lion, Muon, Shampoo, MuonH, second-order optimization, interactive explainer", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.20788748"}, "sameAs": "https://doi.org/10.5281/zenodo.20788748"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "From SGD to Muon: How Each Optimizer Fixes the Last", "name": "From SGD to Muon: How Each Optimizer Fixes the Last", "description": "An interactive, illustrated guide to neural-network optimizers: SGD, momentum, AdaGrad, RMSProp, Adam, AdamW, SignSGD, Lion, Muon, Shampoo and MuonH, and how each fixes a problem in the last.", "url": "https://itzsid.github.io/publications/optimizer-ladder.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://itzsid.github.io/publications/optimizer-ladder.html"}, "author": [{"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}], "publisher": {"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}, "image": {"@type": "ImageObject", "url": "https://itzsid.github.io/images/notes/optimizers-og.jpg", "width": 1200, "height": 750}, "datePublished": "2026-05-11", "dateModified": "2026-11-20", "inLanguage": "en", "isAccessibleForFree": true, "keywords": "neural network optimizers, deep learning optimization, SGD, momentum, AdaGrad, RMSProp, Adam, AdamW, SignSGD, Lion, Muon, Shampoo, MuonH, second-order optimization, interactive explainer", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.20788748"}, "sameAs": "https://doi.org/10.5281/zenodo.20788748"}</script>
 </head>
 <body>
 
@@ -672,8 +671,8 @@ footer.post-footer {
 
 <header class="post-header">
   <time datetime="2026-05-11">May 2026 · updated November 2026</time>
-  <h1>A Genealogy of Optimizers</h1>
-  <p class="byline">Siddharth Choudhary (with Claude) &middot; <a href="optimizer-ladder.pdf">PDF</a> &middot; <a href="https://doi.org/10.5281/zenodo.20788748">DOI</a></p>
+  <h1>From SGD to Muon: How Each Optimizer Fixes the Last</h1>
+  <p class="byline">Siddharth Choudhary &middot; <a href="optimizer-ladder.pdf">PDF</a> &middot; <a href="https://doi.org/10.5281/zenodo.20788748">DOI</a></p>
   <p class="lede">A guided tour through neural-network optimizers, with interactive widgets. Each one solves a specific problem in the previous, and the trajectory tells you something about where deep learning is going.</p>
 </header>
 
@@ -2145,8 +2144,8 @@ canvas.hyp { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 
 <h3 class="cite-h"><span>Cite this essay</span> <button class="cite-copy" id="cite-copy" type="button">Copy BibTeX</button></h3>
 <pre><code id="cite-bib">@misc{choudhary2026genealogy,
-  author       = {Siddharth Choudhary and Claude (Anthropic)},
-  title        = {A Genealogy of Optimizers},
+  author       = {Siddharth Choudhary},
+  title        = {From SGD to Muon: How Each Optimizer Fixes the Last},
   year         = {2026},
   month        = may,
   howpublished = {\url{https://itzsid.github.io/publications/optimizer-ladder.html}},
