@@ -1649,15 +1649,17 @@ canvas.muo { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 <section class="chapter" id="ch-spectral">
 <h2><span class="num">Sec. 10</span> <span>The right kind of uniform: directions, not entries</span></h2>
 
-<p>In the per-parameter normalization section we saw that the strongest optimizers take a <em>uniform</em> step, moving every parameter by roughly the same amount regardless of its gradient's magnitude. Adam and SignSGD do this per <em>entry</em> of the weight matrix. Muon does it in a different sense, and this section is about the difference.</p>
+<p>Adam and SignSGD both make every <em>entry</em> of a weight matrix move by about the same amount. That sounds balanced, but it is balance of the wrong thing. Muon balances something else, and this section explains what.</p>
 
-<p>Uniform per entry means uniform in the basis of matrix <em>coordinates</em> (this row, that column), and that basis is arbitrary. What a weight matrix computes is set by its <strong>singular directions</strong>, the orthogonal directions along which it stretches input space, and by how much it stretches each (the singular values). Rotate the coordinate frame and every entry changes while the function stays the same.</p>
+<p>Start with what a weight matrix does. A layer <code>y = Wx</code> responds to some input patterns strongly and to others weakly. The singular value decomposition makes this exact: it finds a set of input patterns (the <strong>singular directions</strong>) and how strongly the layer responds to each one (the <strong>singular values</strong>). An update <code>&Delta;W</code> can be described the same way: for each input pattern, how much does the step change the layer's response to it?</p>
 
-<p>So the useful question is whether the update pushed <em>equally hard in every direction it acts on</em>, not whether every entry moved by the same amount. A step can nudge every entry identically and still be very lopsided in direction space, putting almost all of its effect into one or two singular directions while the rest barely move. A concentrated gradient makes this worse: <code>sign</code> of a near-rank-one matrix is still near-rank-one, so the per-entry step sends the <em>entire</em> update into a single direction.</p>
+<p>Now take a common case. Suppose one input pattern dominates the batch, so the gradient is close to rank one: <code>G &asymp; u v<sup>T</sup></code>, every row a multiple of the same row. SignSGD takes the sign of each entry and gets <code>sign(u) sign(v)<sup>T</sup></code>. Every entry is now &plusmn;1, so the step looks perfectly even entry by entry. But it is still rank one: every row is plus or minus the same row. The step changes how the layer responds to that one dominant pattern and does nothing for any other. Every entry moved; only one direction did. Adam behaves the same way, since it also rescales entries one at a time.</p>
 
-<p>Muon's orthogonalization fixes this. It keeps the gradient's singular <em>directions</em> and flattens its singular <em>values</em> to 1, so the update is isotropic and advances every direction in the gradient by the same amount.</p>
+<p>Muon does its balancing over directions instead. It decomposes the gradient as <code>G = U&Sigma;V<sup>T</sup></code>, keeps the directions <code>U</code> and <code>V</code>, and replaces every strength in <code>&Sigma;</code> with 1, giving the step <code>UV<sup>T</sup></code>. Each direction the gradient points in gets a step of the same size, so a few strong directions can no longer crowd out the weak ones.</p>
 
-<p>The update's singular-value spectrum, the size of the step in each of the matrix's directions, shows this most clearly. A balanced update has a flat spectrum. Below, the same gradient is turned into a step three ways; the bars are each scaled so the tallest is 1, so only the <em>shape</em> matters.</p>
+<p>There is also a reason to prefer directions over entries beyond this example. Entries depend on how the hidden units happen to be ordered and oriented: rotate them and every entry of <code>W</code> changes while the network computes the same thing. The directions and strengths don't change under that rotation, so a step that is balanced across directions stays balanced however the matrix is written down.</p>
+
+<p>The plot below makes this visible. It takes one gradient, turns it into a step three ways, and shows the step's size in each direction as a bar. A balanced step has bars of equal height. Each set of bars is scaled so its tallest bar is 1, so only the shape matters.</p>
 
 <div class="widget-caption"><span class="num">Fig. 10.1</span>Singular-value spectrum of the update, i.e. the step taken in each direction. Only Muon's is flat; the per-entry step inherits the gradient's lopsidedness and, when the gradient concentrates, collapses onto one direction.</div>
 <div class="widget-container">
@@ -1689,7 +1691,7 @@ canvas.muo { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 
 <p>Drag <strong>gradient skew</strong> up. The raw gradient's spectrum (gray) tilts steeply, putting almost all its weight in the top direction. The per-entry step (purple) does not flatten: at low skew it is uneven, and as the gradient concentrates it <em>collapses</em>, putting the whole step into one direction. Muon (coral) is flat at every setting, with balance at 1.00.</p>
 
-<p>This is the deeper reason per-matrix beats per-parameter. Per-entry normalization makes each number step equally, and whether that holds depends on how the matrix happens to be laid out. Muon makes each <em>direction</em> step equally, which is a property of the layer's geometry and the only version that survives a change of basis.</p>
+<p>In short: per-entry methods make every number in the matrix move equally, and Muon makes every direction the layer acts on move equally. The second is what changes the layer's behavior evenly, which is why treating the matrix as a whole beats treating each parameter on its own.</p>
 
 <p>Balanced as it is across directions, Muon still works from a single piece of information, the gradient. It never sees how sharply the loss curves. The next section is about that blind spot.</p>
 
