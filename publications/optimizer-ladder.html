@@ -1649,7 +1649,7 @@ canvas.muo { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 <section class="chapter" id="ch-spectral">
 <h2><span class="num">Sec. 10</span> <span>The right kind of uniform: directions, not entries</span></h2>
 
-<p>Adam and SignSGD both make every <em>entry</em> of a weight matrix move by about the same amount. That sounds balanced, but it is balance of the wrong thing. Muon balances something else, and this section explains what.</p>
+<p>Adam and SignSGD both make every <em>entry</em> of a weight matrix move by about the same amount. That sounds balanced, but it is balance of the wrong thing. Muon balances something else. This section builds up a simple picture of the difference, which Fig. 10.1 then lets you play with.</p>
 
 <p>Start with what a weight matrix does to its input. Take a layer <code>y = Wx</code> with</p>
 
@@ -1663,17 +1663,17 @@ canvas.muo { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 <li>input <code>(0.71, 0.71)</code>, a mix of the two, gives output <code>(2.1, 0.07)</code>: somewhere in between.</li>
 </ul>
 
-<p>So how strongly the layer responds depends on which way the input points. Here the answer is easy to read off: two directions, the two axes, with strengths 3 and 0.1, and every other input is a mix of them. A real weight matrix has messy entries, and the <strong>singular value decomposition</strong> is the procedure that finds the same thing for it: a set of perpendicular input directions (the <strong>singular directions</strong>) and one strength per direction (the <strong>singular values</strong>). Together they describe everything the layer does.</p>
+<p>Now feed it <em>every</em> input of length 1 at once. Those inputs form a circle, and <code>W</code> turns the circle into an ellipse, 6 wide and 0.2 tall. The ellipse's long axis is the direction the layer responds to most, and its half-length (3) is how strongly. The short axis gives the weakest direction and its strength (0.1). For this <code>W</code> the axes of the ellipse are just the coordinate axes. For a real weight matrix with messy entries the ellipse is tilted, and the <strong>singular value decomposition</strong> is the procedure that finds its axes: the <strong>singular directions</strong> and, for each, a strength, the <strong>singular value</strong>.</p>
 
-<p>We can ask the same question about a training step. The step changes <code>W</code> to <code>W + &Delta;W</code>, so the output for input <code>x</code> changes by <code>&Delta;W x</code>. For each input direction, how much does the output change? A step that adds a lot to the response along <code>(1, 0)</code> and nothing along <code>(0, 1)</code> has <em>pushed</em> the first direction and ignored the second.</p>
+<p>The same picture works for a training step. The step changes <code>W</code> to <code>W + &Delta;W</code>, so input <code>x</code>'s output changes by <code>&Delta;W x</code>. Feed the circle through <code>&Delta;W</code> and look at the shape that comes out. If it is still a circle, the step changes the layer's response to every direction by the same amount. If it is a thin ellipse or a line, the step is pushing one direction and neglecting the others.</p>
 
-<p>Now take a common case. Suppose one input pattern dominates the batch, so the gradient is close to rank one: <code>G &asymp; u v<sup>T</sup></code>, every row a multiple of the same row. SignSGD takes the sign of each entry and gets <code>sign(u) sign(v)<sup>T</sup></code>. Every entry is now &plusmn;1, so the step looks perfectly even entry by entry. But it is still rank one: every row is plus or minus the same row. A rank-one step <code>a&nbsp;b<sup>T</sup></code> changes the output by <code>(a&nbsp;b<sup>T</sup>)x&nbsp;=&nbsp;(b&middot;x)&nbsp;a</code>, which depends on the input only through <code>b&middot;x</code>; any input perpendicular to <code>b</code> is not affected at all. So the step changes how the layer responds to that one dominant pattern and does nothing for any other. Every entry moved; only one direction did. Adam behaves the same way, since it also rescales entries one at a time.</p>
+<p>Here is how per-entry methods end up producing a line. Suppose one input direction dominates the batch, as often happens. Then the gradient is close to <em>rank one</em>: its rows are all multiples of the same row. In a 2&times;2 layer, say all four entries come out positive. SignSGD keeps only the signs, so its step is <code>[[1, 1], [1, 1]]</code>. Every entry moves by exactly 1. But feed it the input <code>(0.71, &minus;0.71)</code> and the output change is <code>(0, 0)</code>: that direction is not pushed at all, and the circle collapses onto a line. Taking signs does not fix this, because the signs of a rank-one matrix still form a rank-one matrix: every row is plus or minus the same row. Adam has the same problem, since it too rescales each entry on its own. Every entry moved; only one direction did.</p>
 
-<p>Muon does its balancing over directions instead. It decomposes the gradient as <code>G = U&Sigma;V<sup>T</sup></code>, keeps the directions <code>U</code> and <code>V</code>, and replaces every strength in <code>&Sigma;</code> with 1, giving the step <code>UV<sup>T</sup></code>. Each direction the gradient points in gets a step of the same size, so a few strong directions can no longer crowd out the weak ones.</p>
+<p>Muon balances directions instead of entries. It decomposes the gradient as <code>G = U&Sigma;V<sup>T</sup></code>, keeps the directions <code>U</code> and <code>V</code>, and replaces every strength in <code>&Sigma;</code> with 1, giving the step <code>UV<sup>T</sup></code>. In the circle picture, that step always turns the circle into a circle: each direction the gradient points in gets pushed by the same amount, so a few strong directions can no longer crowd out the weak ones.</p>
 
-<p>The figure below draws this in two dimensions, using the circle picture from the <code>W = [[3, 0], [0, 0.1]]</code> example. On the left are the gradient's two input patterns: a strong one and a weak one. Each of the other panels takes a step, feeds it every input of length 1 (the dashed circle), and draws where they land. The two arrows in each panel show what the step does to the two patterns. A balanced step turns the circle into a circle and moves both arrows by the same amount. All three steps are scaled to the same total size.</p>
+<p>Fig. 10.1 puts these side by side for a 2&times;2 layer. The gradient is built from a <strong>strong</strong> input direction with strength 1 (black arrow) and a <strong>weak</strong> one whose strength you set with the first slider (teal arrow); the left panel shows the two. The other three panels feed the dashed circle through the raw gradient, Adam's step and Muon's step. The filled shape is where the circle lands, the arrows are where the strong and weak inputs land, and the numbers underneath are the arrows' lengths. All three steps have the same total size, so the shapes can be compared directly.</p>
 
-<div class="widget-caption"><span class="num">Fig. 10.1</span>What a step does to every input of length 1. Adam's step is balanced only when the gradient's patterns happen to line up with the coordinate axes. Muon's is balanced at every setting.</div>
+<div class="widget-caption"><span class="num">Fig. 10.1</span>Where each step sends every input of length 1 (dashed circle). Circle in, circle out means every direction moves equally; a line means one direction gets the whole step.</div>
 <div class="widget-container">
 <div class="widget-inner">
 <style>
@@ -1681,31 +1681,40 @@ canvas.muo { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 .ev2-row { display: flex; align-items: center; gap: 12px; margin: 0.8rem 0 0; }
 .ev2-row label { font-size: 13px; color: var(--color-text-secondary); min-width: 190px; }
 .ev2-row .val { font-size: 13px; font-weight: 500; min-width: 44px; text-align: right; font-family: var(--font-mono); }
+.ev2-hint { font-size: 12px; color: var(--color-text-tertiary); margin: 0.2rem 0 0; }
 .ev2-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 12px; margin: 0.8rem auto 0; color: var(--color-text-secondary); }
 .ev2-leg span { display: inline-flex; align-items: center; gap: 6px; }
 .ev2-leg i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
 </style>
 <canvas id="ev2-canvas" width="680" height="330"></canvas>
 <div class="ev2-leg">
-  <span><i id="ev2-sw1"></i>strong pattern and where it lands</span>
-  <span><i style="background:#1d8a86"></i>weak pattern and where it lands</span>
+  <span><i id="ev2-sw1"></i>strong input and where it lands</span>
+  <span><i style="background:#1d8a86"></i>weak input and where it lands</span>
 </div>
 <div class="ev2-row">
-  <label for="ev2-weak">Strength of the weak pattern</label>
-  <input type="range" id="ev2-weak" min="0" max="1" step="0.01" value="0.1" style="flex: 1;">
+  <label for="ev2-weak">Strength of the weak direction</label>
+  <input type="range" id="ev2-weak" min="0.01" max="1" step="0.01" value="0.1" style="flex: 1;">
   <span class="val" id="ev2-weak-val">0.10</span>
 </div>
+<p class="ev2-hint">How much of the gradient comes from the second direction, relative to the first (which has strength 1).</p>
 <div class="ev2-row">
-  <label for="ev2-ang">Patterns' angle to the axes</label>
+  <label for="ev2-ang">Angle to the axes</label>
   <input type="range" id="ev2-ang" min="0" max="90" step="1" value="40" style="flex: 1;">
   <span class="val" id="ev2-ang-val">40&deg;</span>
 </div>
+<p class="ev2-hint">Rotates both directions relative to the matrix's rows and columns. This changes the entries, not what the gradient does.</p>
 </div>
 </div>
 
-<p>At the default setting the gradient is mostly one pattern, tilted 40&deg; from the axes. All four entries of the gradient come out positive, so Adam's step is <code>[[1, 1], [1, 1]]</code> (scaled down): every entry moves by the same amount, and the circle collapses onto a line. The weak pattern's arrow barely moves. Muon's step keeps the circle a circle and moves both arrows by exactly the same amount, however weak the second pattern is.</p>
+<p>Read the panels left to right at the default setting, a weak direction of strength 0.10 tilted 40&deg; from the axes.</p>
 
-<p>Now drag the angle to 0&deg;. Adam's step suddenly becomes balanced too. Nothing about the gradient's patterns or strengths changed; they just lined up with the coordinate axes, so the signs of the entries happened to form a balanced matrix. Adam's result depends on how the gradient sits relative to the rows and columns, and in a real network that orientation is arbitrary: rotate the hidden units and every entry of <code>W</code> changes while the network computes the same thing. Muon's step depends only on the patterns, so it is the same at every angle.</p>
+<ul>
+<li><strong>Gradient.</strong> A long, thin ellipse. The strong input moves 1.41 and the weak one 0.14. This is the lopsidedness that plain SGD inherits.</li>
+<li><strong>Adam / SignSGD.</strong> All four gradient entries happen to be positive, so the step is <code>[[0.71, 0.71], [0.71, 0.71]]</code>: every entry moves by exactly the same amount. Yet the circle collapses onto a line, and the weak input moves only 0.12, no better than the raw gradient. This is the rank-one problem from above: equal entries, one direction.</li>
+<li><strong>Muon.</strong> The circle stays a circle. Both inputs move 1.00. Slide the weak strength down toward zero and Muon still moves both by 1.00, because it sets every strength to 1 no matter how small it started.</li>
+</ul>
+
+<p>Now drag the second slider, the angle, to 0&deg;. Adam's panel turns into a circle as well, with both inputs moving 1.00. The gradient's directions and strengths did not change; they only lined up with the coordinate axes, and that made the signs of the entries come out balanced. So whether Adam's step is balanced depends on how the gradient happens to sit relative to the rows and columns of <code>W</code>. In a real network that orientation is arbitrary: reorder or rotate the hidden units and every entry of <code>W</code> changes while the network computes the same thing. Muon's panel is the same at every angle, because it only looks at the directions and never at the entries.</p>
 
 <p>In short: per-entry methods make every number in the matrix move equally, and Muon makes every direction the layer acts on move equally. The second is what changes the layer's behavior evenly, which is why treating the matrix as a whole beats treating each parameter on its own.</p>
 
@@ -4266,8 +4275,8 @@ function gauss() {
     // readouts
     ctx.textAlign = 'center'; ctx.font = '11px ' + mono;
     if (isInput) {
-      ctx.fillStyle = sec; ctx.fillText('two input patterns', cx, 256);
-      ctx.fillText('(length 1 each)', cx, 274);
+      ctx.fillStyle = sec; ctx.fillText('strong and weak', cx, 256);
+      ctx.fillText('inputs, length 1', cx, 274);
     } else {
       ctx.fillStyle = sec;
       ctx.fillText('[[' + fmt(M[0]) + ', ' + fmt(M[1]) + '],', cx, 250);
@@ -4287,7 +4296,7 @@ function gauss() {
     var M = add(outer(u1, v1, 1), outer(u2, v2, 1));
     ctx.clearRect(0, 0, W, H);
     var pw = W / 4;
-    panel(0, pw, null, 'Input patterns', css('--color-text-secondary') || '#666', v1, v2, true);
+    panel(0, pw, null, 'Inputs', css('--color-text-secondary') || '#666', v1, v2, true);
     panel(pw, pw, G, 'Gradient', '#8a8a8a', v1, v2);
     panel(2 * pw, pw, A, 'Adam / SignSGD', '#7F77DD', v1, v2);
     panel(3 * pw, pw, M, 'Muon', '#D85A30', v1, v2);
