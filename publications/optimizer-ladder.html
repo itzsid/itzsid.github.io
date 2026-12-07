@@ -1651,67 +1651,61 @@ canvas.muo { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 
 <p>Adam and SignSGD both make every <em>entry</em> of a weight matrix move by about the same amount. That sounds balanced, but it is balance of the wrong thing. Muon balances something else, and this section explains what.</p>
 
-<p>Start with what a weight matrix does. A layer <code>y = Wx</code> responds to some input patterns strongly and to others weakly. The singular value decomposition makes this exact: it finds a set of input patterns (the <strong>singular directions</strong>) and how strongly the layer responds to each one (the <strong>singular values</strong>). An update <code>&Delta;W</code> can be described the same way: for each input pattern, how much does the step change the layer's response to it?</p>
+<p>Start with what a weight matrix does to its input. Take a layer <code>y = Wx</code> with</p>
 
-<p>Now take a common case. Suppose one input pattern dominates the batch, so the gradient is close to rank one: <code>G &asymp; u v<sup>T</sup></code>, every row a multiple of the same row. SignSGD takes the sign of each entry and gets <code>sign(u) sign(v)<sup>T</sup></code>. Every entry is now &plusmn;1, so the step looks perfectly even entry by entry. But it is still rank one: every row is plus or minus the same row. The step changes how the layer responds to that one dominant pattern and does nothing for any other. Every entry moved; only one direction did. Adam behaves the same way, since it also rescales entries one at a time.</p>
+<p style="text-align:center"><code>W = [[3, 0], [0, 0.1]]</code></p>
+
+<p>and feed it a few inputs of length 1:</p>
+
+<ul>
+<li>input <code>(1, 0)</code> gives output <code>(3, 0)</code>, of length 3: a strong response;</li>
+<li>input <code>(0, 1)</code> gives output <code>(0, 0.1)</code>, of length 0.1: a weak response;</li>
+<li>input <code>(0.71, 0.71)</code>, a mix of the two, gives output <code>(2.1, 0.07)</code>: somewhere in between.</li>
+</ul>
+
+<p>So how strongly the layer responds depends on which way the input points. Here the answer is easy to read off: two directions, the two axes, with strengths 3 and 0.1, and every other input is a mix of them. A real weight matrix has messy entries, and the <strong>singular value decomposition</strong> is the procedure that finds the same thing for it: a set of perpendicular input directions (the <strong>singular directions</strong>) and one strength per direction (the <strong>singular values</strong>). Together they describe everything the layer does.</p>
+
+<p>We can ask the same question about a training step. The step changes <code>W</code> to <code>W + &Delta;W</code>, so the output for input <code>x</code> changes by <code>&Delta;W x</code>. For each input direction, how much does the output change? A step that adds a lot to the response along <code>(1, 0)</code> and nothing along <code>(0, 1)</code> has <em>pushed</em> the first direction and ignored the second.</p>
+
+<p>Now take a common case. Suppose one input pattern dominates the batch, so the gradient is close to rank one: <code>G &asymp; u v<sup>T</sup></code>, every row a multiple of the same row. SignSGD takes the sign of each entry and gets <code>sign(u) sign(v)<sup>T</sup></code>. Every entry is now &plusmn;1, so the step looks perfectly even entry by entry. But it is still rank one: every row is plus or minus the same row. A rank-one step <code>a&nbsp;b<sup>T</sup></code> changes the output by <code>(a&nbsp;b<sup>T</sup>)x&nbsp;=&nbsp;(b&middot;x)&nbsp;a</code>, which depends on the input only through <code>b&middot;x</code>; any input perpendicular to <code>b</code> is not affected at all. So the step changes how the layer responds to that one dominant pattern and does nothing for any other. Every entry moved; only one direction did. Adam behaves the same way, since it also rescales entries one at a time.</p>
 
 <p>Muon does its balancing over directions instead. It decomposes the gradient as <code>G = U&Sigma;V<sup>T</sup></code>, keeps the directions <code>U</code> and <code>V</code>, and replaces every strength in <code>&Sigma;</code> with 1, giving the step <code>UV<sup>T</sup></code>. Each direction the gradient points in gets a step of the same size, so a few strong directions can no longer crowd out the weak ones.</p>
 
-<div class="widget-caption"><span class="num">Fig. 10.1</span>One gradient, two ways of evening it out. Top: the matrices themselves. Bottom: how much each step changes the layer's response to each of the gradient's six input patterns. All three steps are scaled to the same total size.</div>
+<p>The figure below draws this in two dimensions, using the circle picture from the <code>W = [[3, 0], [0, 0.1]]</code> example. On the left are the gradient's two input patterns: a strong one and a weak one. Each of the other panels takes a step, feeds it every input of length 1 (the dashed circle), and draws where they land. The two arrows in each panel show what the step does to the two patterns. A balanced step turns the circle into a circle and moves both arrows by the same amount. All three steps are scaled to the same total size.</p>
+
+<div class="widget-caption"><span class="num">Fig. 10.1</span>What a step does to every input of length 1. Adam's step is balanced only when the gradient's patterns happen to line up with the coordinate axes. Muon's is balanced at every setting.</div>
 <div class="widget-container">
 <div class="widget-inner">
 <style>
-#rk1-canvas { display: block; max-width: 100%; height: auto; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); margin: 0 auto; }
-.rk1-row { display: flex; align-items: center; gap: 12px; margin: 1rem 0 0; }
-.rk1-row label { font-size: 13px; color: var(--color-text-secondary); min-width: 150px; }
-.rk1-row .val { font-size: 13px; font-weight: 500; min-width: 44px; text-align: right; font-family: var(--font-mono); }
-.rk1-hint { font-size: 12px; color: var(--color-text-tertiary); margin: 0.5rem 0 0; text-align: center; }
+#ev2-canvas { display: block; max-width: 100%; height: auto; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); margin: 0 auto; }
+.ev2-row { display: flex; align-items: center; gap: 12px; margin: 0.8rem 0 0; }
+.ev2-row label { font-size: 13px; color: var(--color-text-secondary); min-width: 190px; }
+.ev2-row .val { font-size: 13px; font-weight: 500; min-width: 44px; text-align: right; font-family: var(--font-mono); }
+.ev2-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 12px; margin: 0.8rem auto 0; color: var(--color-text-secondary); }
+.ev2-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.ev2-leg i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
 </style>
-<canvas id="rk1-canvas" width="600" height="350"></canvas>
-<p class="rk1-hint">heatmap: coral = positive entry, blue = negative, darker = larger</p>
-<div class="rk1-row">
-  <label>Strength of patterns 2&ndash;6</label>
-  <input type="range" id="rk1-weak" min="0.02" max="1" step="0.01" value="0.1" style="flex: 1;">
-  <span class="val" id="rk1-weak-val">0.10</span>
+<canvas id="ev2-canvas" width="680" height="330"></canvas>
+<div class="ev2-leg">
+  <span><i id="ev2-sw1"></i>strong pattern and where it lands</span>
+  <span><i style="background:#1d8a86"></i>weak pattern and where it lands</span>
+</div>
+<div class="ev2-row">
+  <label for="ev2-weak">Strength of the weak pattern</label>
+  <input type="range" id="ev2-weak" min="0" max="1" step="0.01" value="0.1" style="flex: 1;">
+  <span class="val" id="ev2-weak-val">0.10</span>
+</div>
+<div class="ev2-row">
+  <label for="ev2-ang">Patterns' angle to the axes</label>
+  <input type="range" id="ev2-ang" min="0" max="90" step="1" value="40" style="flex: 1;">
+  <span class="val" id="ev2-ang-val">40&deg;</span>
 </div>
 </div>
 </div>
 
-<p>At the default setting one pattern dominates the gradient. The SignSGD heatmap looks even, with every cell the same shade, but it is a plaid of identical rows, and nearly all of its effect lands on pattern 1. Muon's heatmap looks irregular, yet it changes the layer's response to all six patterns by the same amount. Slide the weaker patterns up to match the first: the gradient becomes balanced on its own and the three steps start to agree.</p>
+<p>At the default setting the gradient is mostly one pattern, tilted 40&deg; from the axes. All four entries of the gradient come out positive, so Adam's step is <code>[[1, 1], [1, 1]]</code> (scaled down): every entry moves by the same amount, and the circle collapses onto a line. The weak pattern's arrow barely moves. Muon's step keeps the circle a circle and moves both arrows by exactly the same amount, however weak the second pattern is.</p>
 
-<p>There is also a reason to prefer directions over entries beyond this example. Entries depend on how the hidden units happen to be ordered and oriented: rotate them and every entry of <code>W</code> changes while the network computes the same thing. The directions and strengths don't change under that rotation, so a step that is balanced across directions stays balanced however the matrix is written down.</p>
-
-<p>The plot below makes this visible. It takes one gradient, turns it into a step three ways, and shows the step's size in each direction as a bar. A balanced step has bars of equal height. Each set of bars is scaled so its tallest bar is 1, so only the shape matters.</p>
-
-<div class="widget-caption"><span class="num">Fig. 10.2</span>Singular-value spectrum of the update, i.e. the step taken in each direction. Only Muon's is flat; the per-entry step inherits the gradient's lopsidedness and, when the gradient concentrates, collapses onto one direction.</div>
-<div class="widget-container">
-<div class="widget-inner">
-<style>
-#spec-canvas { display: block; max-width: 100%; height: auto; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); margin: 0 auto; }
-.spec-row { display: flex; align-items: center; gap: 12px; margin: 1rem 0 0; }
-.spec-row label { font-size: 13px; color: var(--color-text-secondary); min-width: 130px; }
-.spec-row .val { font-size: 13px; font-weight: 500; min-width: 44px; text-align: right; font-family: var(--font-mono); }
-.spec-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 12px; margin: 0.9rem auto 0; max-width: 520px; }
-.spec-leg-it { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); }
-.spec-leg-sw { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
-.spec-hint { font-size: 12px; color: var(--color-text-tertiary); margin: 0.5rem 0 0; text-align: center; }
-</style>
-<canvas id="spec-canvas" width="540" height="300"></canvas>
-<p class="spec-hint">balance = smallest singular value &divide; largest (1.00 = every direction moves equally)</p>
-<div class="spec-row">
-  <label>Gradient skew</label>
-  <input type="range" id="spec-skew" min="0" max="4.5" step="0.1" value="2.4" style="flex: 1;">
-  <span class="val" id="spec-skew-val">2.4</span>
-</div>
-<div class="spec-leg">
-  <div class="spec-leg-it"><span class="spec-leg-sw" style="background:#9a9a9a"></span>Raw gradient</div>
-  <div class="spec-leg-it"><span class="spec-leg-sw" style="background:#7F77DD"></span>Per-entry step (SignSGD / Adam)</div>
-  <div class="spec-leg-it"><span class="spec-leg-sw" style="background:#D85A30"></span>Muon (orthogonalized)</div>
-</div>
-</div>
-</div>
-
-<p>Drag <strong>gradient skew</strong> up. The raw gradient's spectrum (gray) tilts steeply, putting almost all its weight in the top direction. The per-entry step (purple) does not flatten: at low skew it is uneven, and as the gradient concentrates it <em>collapses</em>, putting the whole step into one direction. Muon (coral) is flat at every setting, with balance at 1.00.</p>
+<p>Now drag the angle to 0&deg;. Adam's step suddenly becomes balanced too. Nothing about the gradient's patterns or strengths changed; they just lined up with the coordinate axes, so the signs of the entries happened to form a balanced matrix. Adam's result depends on how the gradient sits relative to the rows and columns, and in a real network that orientation is arbitrary: rotate the hidden units and every entry of <code>W</code> changes while the network computes the same thing. Muon's step depends only on the patterns, so it is the same at every angle.</p>
 
 <p>In short: per-entry methods make every number in the matrix move equally, and Muon makes every direction the layer acts on move equally. The second is what changes the layer's behavior evenly, which is why treating the matrix as a whole beats treating each parameter on its own.</p>
 
@@ -4226,140 +4220,81 @@ function gauss() {
 
 
 <script>
-// === Sec 10 spectrum widget: per-entry vs per-direction uniformity ===
+// === Sec 10: what gradient / Adam / Muon steps do to the unit circle (2x2) ===
 (function () {
-  var c = document.getElementById('spec-canvas'); if (!c) return;
-  var ctx = c.getContext('2d'), W = c.width, H = c.height, n = 8;
-  function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var rnd = rng(20260619);
-  function randMat() { var M = []; for (var i = 0; i < n; i++) { M[i] = []; for (var j = 0; j < n; j++) M[i][j] = rnd() * 2 - 1; } return M; }
-  function gs(M) { var Q = []; for (var i = 0; i < n; i++) { var v = M[i].slice(); for (var k = 0; k < i; k++) { var d = 0; for (var j = 0; j < n; j++) d += v[j] * Q[k][j]; for (var j = 0; j < n; j++) v[j] -= d * Q[k][j]; } var nm = 0; for (var j = 0; j < n; j++) nm += v[j] * v[j]; nm = Math.sqrt(nm); for (var j = 0; j < n; j++) v[j] /= nm; Q.push(v); } return Q; }
-  var U = gs(randMat()), V = gs(randMat());
-  function matmul(A, B) { var R = []; for (var i = 0; i < n; i++) { R[i] = []; for (var j = 0; j < n; j++) { var s = 0; for (var k = 0; k < n; k++) s += A[i][k] * B[k][j]; R[i][j] = s; } } return R; }
-  function transpose(A) { var R = []; for (var i = 0; i < n; i++) { R[i] = []; for (var j = 0; j < n; j++) R[i][j] = A[j][i]; } return R; }
-  function eigSym(A) {
-    A = A.map(function (r) { return r.slice(); });
-    for (var sw = 0; sw < 80; sw++) {
-      var off = 0; for (var p = 0; p < n; p++) for (var q = p + 1; q < n; q++) off += A[p][q] * A[p][q];
-      if (off < 1e-16) break;
-      for (var p = 0; p < n; p++) for (var q = p + 1; q < n; q++) {
-        if (Math.abs(A[p][q]) < 1e-18) continue;
-        var th = (A[q][q] - A[p][p]) / (2 * A[p][q]);
-        var t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1)); if (!isFinite(t)) t = 1;
-        var cc = 1 / Math.sqrt(t * t + 1), ss = t * cc;
-        for (var k = 0; k < n; k++) { var akp = A[k][p], akq = A[k][q]; A[k][p] = cc * akp - ss * akq; A[k][q] = ss * akp + cc * akq; }
-        for (var k = 0; k < n; k++) { var apk = A[p][k], aqk = A[q][k]; A[p][k] = cc * apk - ss * aqk; A[q][k] = ss * apk + cc * aqk; }
-      }
-    }
-    var ev = []; for (var i = 0; i < n; i++) ev.push(A[i][i]); ev.sort(function (a, b) { return b - a; }); return ev;
+  var c = document.getElementById('ev2-canvas'); if (!c) return;
+  var ctx = c.getContext('2d'), W = c.width, H = c.height;
+  var weakIn = document.getElementById('ev2-weak'), weakV = document.getElementById('ev2-weak-val');
+  var angIn = document.getElementById('ev2-ang'), angV = document.getElementById('ev2-ang-val');
+  var TEAL = '#1d8a86', ALPHA = 25 * Math.PI / 180;   // output patterns sit 25 deg from input patterns
+  function css(n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); }
+  function mul(M, v) { return [M[0] * v[0] + M[1] * v[1], M[2] * v[0] + M[3] * v[1]]; }
+  function len(v) { return Math.hypot(v[0], v[1]); }
+  function outer(a, b, s) { return [s * a[0] * b[0], s * a[0] * b[1], s * a[1] * b[0], s * a[1] * b[1]]; }
+  function add(A, B) { return A.map(function (x, i) { return x + B[i]; }); }
+  function scaleFro(M, t) { var f = Math.hypot(M[0], M[1], M[2], M[3]); return f < 1e-12 ? M : M.map(function (x) { return x * t / f; }); }
+  function fmt(x) { var s = (Math.abs(x) < 0.005 ? 0 : x).toFixed(2); return s[0] === '-' ? '−' + s.slice(1) : s; }
+
+  function arrow(cx, cy, k, v, color, w) {
+    var x1 = cx + v[0] * k, y1 = cy - v[1] * k, L = Math.hypot(x1 - cx, y1 - cy);
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w;
+    if (L < 3) { ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, 7); ctx.fill(); ctx.restore(); return; }
+    var ux = (x1 - cx) / L, uy = (y1 - cy) / L, h = Math.min(9, L * 0.45);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x1 - ux * h, y1 - uy * h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * h - uy * h * 0.5, y1 - uy * h + ux * h * 0.5);
+    ctx.lineTo(x1 - ux * h + uy * h * 0.5, y1 - uy * h - ux * h * 0.5); ctx.closePath(); ctx.fill(); ctx.restore();
   }
-  function singvals(M) { return eigSym(matmul(transpose(M), M)).map(function (x) { return Math.sqrt(Math.max(0, x)); }); }
-  function norm(v) { var mx = Math.max.apply(null, v) || 1; return v.map(function (x) { return x / mx; }); }
-
-  var skewIn = document.getElementById('spec-skew'), skewV = document.getElementById('spec-skew-val');
-  var monoF = getComputedStyle(document.body).getPropertyValue('--font-mono');
-  var serifF = getComputedStyle(document.body).getPropertyValue('--font-serif');
-
-  function drawGroup(x0, gw, vals, label, color, balance) {
-    var pad = 16, base = H - 46, top = 40, barsW = gw - 2 * pad, bw = barsW / n;
-    for (var i = 0; i < n; i++) {
-      var h = vals[i] * (base - top);
-      ctx.fillStyle = color;
-      ctx.fillRect(x0 + pad + i * bw + 1, base - h, bw - 2, h);
+  function panel(x0, pw, M, title, color, p1, p2, isInput) {
+    var ink = css('--color-text-primary') || '#222', sec = css('--color-text-secondary') || '#666';
+    var mono = css('--font-mono'), serif = css('--font-serif');
+    var cx = x0 + pw / 2, cy = 135, k = 52;
+    ctx.fillStyle = color; ctx.font = '600 13px ' + serif; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(title, cx, 22);
+    // axes
+    ctx.strokeStyle = 'rgba(128,128,128,0.25)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx - 78, cy + 0.5); ctx.lineTo(cx + 78, cy + 0.5); ctx.moveTo(cx + 0.5, cy - 92); ctx.lineTo(cx + 0.5, cy + 92); ctx.stroke();
+    // unit circle (inputs)
+    ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(128,128,128,0.6)'; ctx.beginPath(); ctx.arc(cx, cy, k, 0, 7); ctx.stroke(); ctx.restore();
+    if (!isInput) {
+      // image of the circle
+      ctx.save(); ctx.beginPath();
+      for (var i = 0; i <= 120; i++) { var t = i / 120 * 2 * Math.PI, q = mul(M, [Math.cos(t), Math.sin(t)]); var X = cx + q[0] * k, Y = cy - q[1] * k; if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+      ctx.closePath(); ctx.globalAlpha = 0.12; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
     }
-    ctx.strokeStyle = 'rgba(128,128,128,0.35)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x0 + pad, base + 0.5); ctx.lineTo(x0 + pad + barsW, base + 0.5); ctx.stroke();
-    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--color-text-secondary');
-    ctx.font = '12px ' + serifF; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(label, x0 + gw / 2, 22);
-    ctx.fillStyle = color; ctx.font = '11px ' + monoF;
-    ctx.fillText('balance ' + balance.toFixed(2), x0 + gw / 2, H - 16);
+    var a1 = isInput ? p1 : mul(M, p1), a2 = isInput ? p2 : mul(M, p2);
+    arrow(cx, cy, k, a1, ink, 2.6); arrow(cx, cy, k, a2, TEAL, 2.6);
+    // readouts
+    ctx.textAlign = 'center'; ctx.font = '11px ' + mono;
+    if (isInput) {
+      ctx.fillStyle = sec; ctx.fillText('two input patterns', cx, 256);
+      ctx.fillText('(length 1 each)', cx, 274);
+    } else {
+      ctx.fillStyle = sec;
+      ctx.fillText('[[' + fmt(M[0]) + ', ' + fmt(M[1]) + '],', cx, 250);
+      ctx.fillText(' [' + fmt(M[2]) + ', ' + fmt(M[3]) + ']]', cx, 265);
+      ctx.fillStyle = ink; ctx.fillText('strong moves ' + fmt(len(a1)), cx, 290);
+      ctx.fillStyle = TEAL; ctx.fillText('weak moves ' + fmt(len(a2)), cx, 307);
+    }
   }
   function draw() {
-    var sk = parseFloat(skewIn.value); skewV.textContent = sk.toFixed(1);
-    var sig = []; for (var i = 0; i < n; i++) sig.push(Math.exp(-sk * i / (n - 1)));
-    var D = []; for (var i = 0; i < n; i++) { D[i] = []; for (var j = 0; j < n; j++) D[i][j] = (i === j ? sig[i] : 0); }
-    var G = matmul(matmul(U, D), V);
-    var S = G.map(function (r) { return r.map(function (x) { return x > 0 ? 1 : (x < 0 ? -1 : 0); }); });
-    var rawN = norm(sig.slice());
-    var sgnN = norm(singvals(S));
-    var muoN = []; for (var i = 0; i < n; i++) muoN.push(1);
-    function bal(v) { return Math.min.apply(null, v) / Math.max.apply(null, v); }
+    var s = parseFloat(weakIn.value), th = parseFloat(angIn.value) * Math.PI / 180;
+    weakV.textContent = s.toFixed(2); angV.innerHTML = Math.round(parseFloat(angIn.value)) + '&deg;';
+    var v1 = [Math.cos(th), Math.sin(th)], v2 = [-Math.sin(th), Math.cos(th)];
+    var u1 = [Math.cos(th + ALPHA), Math.sin(th + ALPHA)], u2 = [-Math.sin(th + ALPHA), Math.cos(th + ALPHA)];
+    var T = Math.SQRT2;
+    var G = scaleFro(add(outer(u1, v1, 1), outer(u2, v2, s)), T);
+    var A = scaleFro(G.map(function (x) { return Math.abs(x) < 1e-9 ? 0 : (x > 0 ? 1 : -1); }), T);
+    var M = add(outer(u1, v1, 1), outer(u2, v2, 1));
     ctx.clearRect(0, 0, W, H);
-    var gw = W / 3;
-    drawGroup(0, gw, rawN, 'Raw gradient', '#9a9a9a', bal(rawN));
-    drawGroup(gw, gw, sgnN, 'Per-entry step', '#7F77DD', bal(sgnN));
-    drawGroup(2 * gw, gw, muoN, 'Muon', '#D85A30', bal(muoN));
+    var pw = W / 4;
+    panel(0, pw, null, 'Input patterns', css('--color-text-secondary') || '#666', v1, v2, true);
+    panel(pw, pw, G, 'Gradient', '#8a8a8a', v1, v2);
+    panel(2 * pw, pw, A, 'Adam / SignSGD', '#7F77DD', v1, v2);
+    panel(3 * pw, pw, M, 'Muon', '#D85A30', v1, v2);
+    var sw = document.getElementById('ev2-sw1'); if (sw) sw.style.background = css('--color-text-primary') || '#222';
   }
-  skewIn.addEventListener('input', draw);
-  draw();
-})();
-</script>
-
-<script>
-// === Sec 10 rank-one widget: sign(G) vs UV^T as heatmaps + per-pattern effect ===
-(function () {
-  var c = document.getElementById('rk1-canvas'); if (!c) return;
-  var ctx = c.getContext('2d'), W = c.width, H = c.height, n = 6;
-  function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var rnd = rng(7311);
-  function randMat() { var M = []; for (var i = 0; i < n; i++) { M[i] = []; for (var j = 0; j < n; j++) M[i][j] = rnd() * 2 - 1; } return M; }
-  function gs(M) { var Q = []; for (var i = 0; i < n; i++) { var v = M[i].slice(); for (var k = 0; k < i; k++) { var d = 0; for (var j = 0; j < n; j++) d += v[j] * Q[k][j]; for (var j = 0; j < n; j++) v[j] -= d * Q[k][j]; } var nm = 0; for (var j = 0; j < n; j++) nm += v[j] * v[j]; nm = Math.sqrt(nm); for (var j = 0; j < n; j++) v[j] /= nm; Q.push(v); } return Q; }
-  // u[k], v[k]: k-th output / input pattern (orthonormal). Pattern 1 has no near-zero
-  // entries, so sign(G) of a near-rank-one G is a clean plaid of +/- rows.
-  function spreadMat() { var M = randMat(); for (var j = 0; j < n; j++) M[0][j] = (rnd() < 0.5 ? -1 : 1) * (0.6 + 0.4 * rnd()); return M; }
-  var u = gs(spreadMat()), v = gs(spreadMat());
-  function build(sig) { var M = []; for (var i = 0; i < n; i++) { M[i] = []; for (var j = 0; j < n; j++) { var s = 0; for (var k = 0; k < n; k++) s += sig[k] * u[k][i] * v[k][j]; M[i][j] = s; } } return M; }
-  function fro(M) { var s = 0; M.forEach(function (r) { r.forEach(function (x) { s += x * x; }); }); return Math.sqrt(s); }
-  function scaleTo(M, t) { var f = t / fro(M); return M.map(function (r) { return r.map(function (x) { return x * f; }); }); }
-  // effect on pattern k = |M v_k|
-  function effects(M) { return v.map(function (vk) { var s = 0; for (var i = 0; i < n; i++) { var d = 0; for (var j = 0; j < n; j++) d += M[i][j] * vk[j]; s += d * d; } return Math.sqrt(s); }); }
-
-  var weakIn = document.getElementById('rk1-weak'), weakV = document.getElementById('rk1-weak-val');
-  var monoF = getComputedStyle(document.body).getPropertyValue('--font-mono');
-  var serifF = getComputedStyle(document.body).getPropertyValue('--font-serif');
-  function txt() { return getComputedStyle(document.body).getPropertyValue('--color-text-secondary'); }
-
-  function drawCol(x0, cw, M, eff, title, color) {
-    var cell = 22, hm = cell * n, hx = x0 + (cw - hm) / 2, hy = 34;
-    var mx = 0; M.forEach(function (r) { r.forEach(function (x) { mx = Math.max(mx, Math.abs(x)); }); });
-    ctx.fillStyle = txt(); ctx.font = '13px ' + serifF; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(title, x0 + cw / 2, 22);
-    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
-      var a = Math.abs(M[i][j]) / mx;
-      ctx.fillStyle = M[i][j] >= 0 ? 'rgba(216,90,48,' + (0.12 + 0.88 * a).toFixed(3) + ')' : 'rgba(58,134,200,' + (0.12 + 0.88 * a).toFixed(3) + ')';
-      ctx.fillRect(hx + j * cell + 1, hy + i * cell + 1, cell - 2, cell - 2);
-    }
-    // bars: effect on each input pattern
-    var top = 202, base = 292, bw = 22, bx = x0 + (cw - bw * n) / 2, emax = Math.sqrt(n);
-    ctx.fillStyle = txt(); ctx.font = '11px ' + serifF;
-    ctx.fillText('effect on input pattern', x0 + cw / 2, 192);
-    for (var k = 0; k < n; k++) {
-      var h = Math.min(1, eff[k] / emax) * (base - top);
-      ctx.fillStyle = color; ctx.fillRect(bx + k * bw + 2, base - h, bw - 4, h);
-      ctx.fillStyle = txt(); ctx.font = '10px ' + monoF; ctx.fillText(String(k + 1), bx + k * bw + bw / 2, base + 13);
-    }
-    ctx.strokeStyle = 'rgba(128,128,128,0.35)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(bx, base + 0.5); ctx.lineTo(bx + bw * n, base + 0.5); ctx.stroke();
-    var tot = eff.reduce(function (s, e) { return s + e * e; }, 0);
-    ctx.fillStyle = color; ctx.font = '11px ' + monoF;
-    ctx.fillText('pattern 1 gets ' + Math.round(100 * eff[0] * eff[0] / tot) + '%', x0 + cw / 2, 330);
-  }
-
-  function draw() {
-    var a = parseFloat(weakIn.value); weakV.textContent = a.toFixed(2);
-    var sig = [1, a, a * 0.8, a * 0.65, a * 0.5, a * 0.4];
-    var target = Math.sqrt(n);
-    var G = scaleTo(build(sig), target);
-    var S = scaleTo(G.map(function (r) { return r.map(function (x) { return x > 0 ? 1 : (x < 0 ? -1 : 0); }); }), target);
-    var M = build([1, 1, 1, 1, 1, 1]);
-    ctx.clearRect(0, 0, W, H);
-    var cw = W / 3;
-    drawCol(0, cw, G, effects(G), 'Gradient G', '#9a9a9a');
-    drawCol(cw, cw, S, effects(S), 'SignSGD: sign(G)', '#7F77DD');
-    drawCol(2 * cw, cw, M, effects(M), 'Muon: UVᵀ', '#D85A30');
-  }
-  weakIn.addEventListener('input', draw);
+  weakIn.addEventListener('input', draw); angIn.addEventListener('input', draw);
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
   draw();
 })();
 </script>
