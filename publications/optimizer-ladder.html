@@ -1657,11 +1657,33 @@ canvas.muo { display: block; max-width: 100%; height: auto; border: 0.5px solid 
 
 <p>Muon does its balancing over directions instead. It decomposes the gradient as <code>G = U&Sigma;V<sup>T</sup></code>, keeps the directions <code>U</code> and <code>V</code>, and replaces every strength in <code>&Sigma;</code> with 1, giving the step <code>UV<sup>T</sup></code>. Each direction the gradient points in gets a step of the same size, so a few strong directions can no longer crowd out the weak ones.</p>
 
+<div class="widget-caption"><span class="num">Fig. 10.1</span>One gradient, two ways of evening it out. Top: the matrices themselves. Bottom: how much each step changes the layer's response to each of the gradient's six input patterns. All three steps are scaled to the same total size.</div>
+<div class="widget-container">
+<div class="widget-inner">
+<style>
+#rk1-canvas { display: block; max-width: 100%; height: auto; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); margin: 0 auto; }
+.rk1-row { display: flex; align-items: center; gap: 12px; margin: 1rem 0 0; }
+.rk1-row label { font-size: 13px; color: var(--color-text-secondary); min-width: 150px; }
+.rk1-row .val { font-size: 13px; font-weight: 500; min-width: 44px; text-align: right; font-family: var(--font-mono); }
+.rk1-hint { font-size: 12px; color: var(--color-text-tertiary); margin: 0.5rem 0 0; text-align: center; }
+</style>
+<canvas id="rk1-canvas" width="600" height="350"></canvas>
+<p class="rk1-hint">heatmap: coral = positive entry, blue = negative, darker = larger</p>
+<div class="rk1-row">
+  <label>Strength of patterns 2&ndash;6</label>
+  <input type="range" id="rk1-weak" min="0.02" max="1" step="0.01" value="0.1" style="flex: 1;">
+  <span class="val" id="rk1-weak-val">0.10</span>
+</div>
+</div>
+</div>
+
+<p>At the default setting one pattern dominates the gradient. The SignSGD heatmap looks even, with every cell the same shade, but it is a plaid of identical rows, and nearly all of its effect lands on pattern 1. Muon's heatmap looks irregular, yet it changes the layer's response to all six patterns by the same amount. Slide the weaker patterns up to match the first: the gradient becomes balanced on its own and the three steps start to agree.</p>
+
 <p>There is also a reason to prefer directions over entries beyond this example. Entries depend on how the hidden units happen to be ordered and oriented: rotate them and every entry of <code>W</code> changes while the network computes the same thing. The directions and strengths don't change under that rotation, so a step that is balanced across directions stays balanced however the matrix is written down.</p>
 
 <p>The plot below makes this visible. It takes one gradient, turns it into a step three ways, and shows the step's size in each direction as a bar. A balanced step has bars of equal height. Each set of bars is scaled so its tallest bar is 1, so only the shape matters.</p>
 
-<div class="widget-caption"><span class="num">Fig. 10.1</span>Singular-value spectrum of the update, i.e. the step taken in each direction. Only Muon's is flat; the per-entry step inherits the gradient's lopsidedness and, when the gradient concentrates, collapses onto one direction.</div>
+<div class="widget-caption"><span class="num">Fig. 10.2</span>Singular-value spectrum of the update, i.e. the step taken in each direction. Only Muon's is flat; the per-entry step inherits the gradient's lopsidedness and, when the gradient concentrates, collapses onto one direction.</div>
 <div class="widget-container">
 <div class="widget-inner">
 <style>
@@ -4270,6 +4292,74 @@ function gauss() {
     drawGroup(2 * gw, gw, muoN, 'Muon', '#D85A30', bal(muoN));
   }
   skewIn.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+<script>
+// === Sec 10 rank-one widget: sign(G) vs UV^T as heatmaps + per-pattern effect ===
+(function () {
+  var c = document.getElementById('rk1-canvas'); if (!c) return;
+  var ctx = c.getContext('2d'), W = c.width, H = c.height, n = 6;
+  function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = rng(7311);
+  function randMat() { var M = []; for (var i = 0; i < n; i++) { M[i] = []; for (var j = 0; j < n; j++) M[i][j] = rnd() * 2 - 1; } return M; }
+  function gs(M) { var Q = []; for (var i = 0; i < n; i++) { var v = M[i].slice(); for (var k = 0; k < i; k++) { var d = 0; for (var j = 0; j < n; j++) d += v[j] * Q[k][j]; for (var j = 0; j < n; j++) v[j] -= d * Q[k][j]; } var nm = 0; for (var j = 0; j < n; j++) nm += v[j] * v[j]; nm = Math.sqrt(nm); for (var j = 0; j < n; j++) v[j] /= nm; Q.push(v); } return Q; }
+  // u[k], v[k]: k-th output / input pattern (orthonormal). Pattern 1 has no near-zero
+  // entries, so sign(G) of a near-rank-one G is a clean plaid of +/- rows.
+  function spreadMat() { var M = randMat(); for (var j = 0; j < n; j++) M[0][j] = (rnd() < 0.5 ? -1 : 1) * (0.6 + 0.4 * rnd()); return M; }
+  var u = gs(spreadMat()), v = gs(spreadMat());
+  function build(sig) { var M = []; for (var i = 0; i < n; i++) { M[i] = []; for (var j = 0; j < n; j++) { var s = 0; for (var k = 0; k < n; k++) s += sig[k] * u[k][i] * v[k][j]; M[i][j] = s; } } return M; }
+  function fro(M) { var s = 0; M.forEach(function (r) { r.forEach(function (x) { s += x * x; }); }); return Math.sqrt(s); }
+  function scaleTo(M, t) { var f = t / fro(M); return M.map(function (r) { return r.map(function (x) { return x * f; }); }); }
+  // effect on pattern k = |M v_k|
+  function effects(M) { return v.map(function (vk) { var s = 0; for (var i = 0; i < n; i++) { var d = 0; for (var j = 0; j < n; j++) d += M[i][j] * vk[j]; s += d * d; } return Math.sqrt(s); }); }
+
+  var weakIn = document.getElementById('rk1-weak'), weakV = document.getElementById('rk1-weak-val');
+  var monoF = getComputedStyle(document.body).getPropertyValue('--font-mono');
+  var serifF = getComputedStyle(document.body).getPropertyValue('--font-serif');
+  function txt() { return getComputedStyle(document.body).getPropertyValue('--color-text-secondary'); }
+
+  function drawCol(x0, cw, M, eff, title, color) {
+    var cell = 22, hm = cell * n, hx = x0 + (cw - hm) / 2, hy = 34;
+    var mx = 0; M.forEach(function (r) { r.forEach(function (x) { mx = Math.max(mx, Math.abs(x)); }); });
+    ctx.fillStyle = txt(); ctx.font = '13px ' + serifF; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(title, x0 + cw / 2, 22);
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+      var a = Math.abs(M[i][j]) / mx;
+      ctx.fillStyle = M[i][j] >= 0 ? 'rgba(216,90,48,' + (0.12 + 0.88 * a).toFixed(3) + ')' : 'rgba(58,134,200,' + (0.12 + 0.88 * a).toFixed(3) + ')';
+      ctx.fillRect(hx + j * cell + 1, hy + i * cell + 1, cell - 2, cell - 2);
+    }
+    // bars: effect on each input pattern
+    var top = 202, base = 292, bw = 22, bx = x0 + (cw - bw * n) / 2, emax = Math.sqrt(n);
+    ctx.fillStyle = txt(); ctx.font = '11px ' + serifF;
+    ctx.fillText('effect on input pattern', x0 + cw / 2, 192);
+    for (var k = 0; k < n; k++) {
+      var h = Math.min(1, eff[k] / emax) * (base - top);
+      ctx.fillStyle = color; ctx.fillRect(bx + k * bw + 2, base - h, bw - 4, h);
+      ctx.fillStyle = txt(); ctx.font = '10px ' + monoF; ctx.fillText(String(k + 1), bx + k * bw + bw / 2, base + 13);
+    }
+    ctx.strokeStyle = 'rgba(128,128,128,0.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(bx, base + 0.5); ctx.lineTo(bx + bw * n, base + 0.5); ctx.stroke();
+    var tot = eff.reduce(function (s, e) { return s + e * e; }, 0);
+    ctx.fillStyle = color; ctx.font = '11px ' + monoF;
+    ctx.fillText('pattern 1 gets ' + Math.round(100 * eff[0] * eff[0] / tot) + '%', x0 + cw / 2, 330);
+  }
+
+  function draw() {
+    var a = parseFloat(weakIn.value); weakV.textContent = a.toFixed(2);
+    var sig = [1, a, a * 0.8, a * 0.65, a * 0.5, a * 0.4];
+    var target = Math.sqrt(n);
+    var G = scaleTo(build(sig), target);
+    var S = scaleTo(G.map(function (r) { return r.map(function (x) { return x > 0 ? 1 : (x < 0 ? -1 : 0); }); }), target);
+    var M = build([1, 1, 1, 1, 1, 1]);
+    ctx.clearRect(0, 0, W, H);
+    var cw = W / 3;
+    drawCol(0, cw, G, effects(G), 'Gradient G', '#9a9a9a');
+    drawCol(cw, cw, S, effects(S), 'SignSGD: sign(G)', '#7F77DD');
+    drawCol(2 * cw, cw, M, effects(M), 'Muon: UVᵀ', '#D85A30');
+  }
+  weakIn.addEventListener('input', draw);
   draw();
 })();
 </script>
