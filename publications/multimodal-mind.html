@@ -876,22 +876,22 @@ canvas.lr { display: block; max-width: 100%; height: auto; border: 0.5px solid v
   <meta property="og:image:height" content="750">
   <meta property="og:image:alt" content="The Perceive, Imagine, Act loop around one model">
   <meta property="article:published_time" content="2026-03-01">
-  <meta property="article:modified_time" content="2026-11-14">
+  <meta property="article:modified_time" content="2026-12-06">
   <meta property="article:author" content="Siddharth Choudhary">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://itzsid.github.io/images/notes/multimodal-mind-og.jpg">
   <meta name="twitter:creator" content="@siddharth0708">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "The Multimodal Mind: Perceive → Imagine → Act", "name": "The Multimodal Mind: Perceive → Imagine → Act | Multimodal Foundation Models", "description": "A natively multimodal foundation model organized around a Perceive → Imagine → Act loop — built on a mixture-of-transformers backbone and a staged pretraining curriculum, with interactive widgets.", "url": "https://itzsid.github.io/publications/multimodal-mind.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://itzsid.github.io/publications/multimodal-mind.html"}, "author": [{"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}], "publisher": {"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}, "image": {"@type": "ImageObject", "url": "https://itzsid.github.io/images/notes/multimodal-mind-og.jpg", "width": 1200, "height": 750}, "datePublished": "2026-03-01", "dateModified": "2026-11-14", "inLanguage": "en", "isAccessibleForFree": true, "keywords": "multimodal foundation models, world models, mixture of transformers, embodied AI, diffusion, autoregressive models, pretraining curriculum", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.20788774"}, "sameAs": "https://doi.org/10.5281/zenodo.20788774"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "The Multimodal Mind: Perceive → Imagine → Act", "name": "The Multimodal Mind: Perceive → Imagine → Act | Multimodal Foundation Models", "description": "A natively multimodal foundation model organized around a Perceive → Imagine → Act loop — built on a mixture-of-transformers backbone and a staged pretraining curriculum, with interactive widgets.", "url": "https://itzsid.github.io/publications/multimodal-mind.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://itzsid.github.io/publications/multimodal-mind.html"}, "author": [{"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}], "publisher": {"@type": "Person", "name": "Siddharth Choudhary", "url": "https://itzsid.github.io/"}, "image": {"@type": "ImageObject", "url": "https://itzsid.github.io/images/notes/multimodal-mind-og.jpg", "width": 1200, "height": 750}, "datePublished": "2026-03-01", "dateModified": "2026-12-06", "inLanguage": "en", "isAccessibleForFree": true, "keywords": "multimodal foundation models, world models, mixture of transformers, embodied AI, diffusion, autoregressive models, pretraining curriculum", "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.20788774"}, "sameAs": "https://doi.org/10.5281/zenodo.20788774"}</script>
 </head>
 <body>
 
 <article>
 
 <header class="post-header">
-  <time datetime="2026-03">March 2026 · updated November 2026</time>
+  <time datetime="2026-03">March 2026 · updated December 2026</time>
   <h1>The Multimodal Mind<br><span class="accent">Perceive → Imagine → Act</span></h1>
   <p class="byline">Siddharth Choudhary &middot; <a href="multimodal-mind.pdf">PDF</a> &middot; <a href="https://doi.org/10.5281/zenodo.20788774">DOI</a></p>
-  <p class="lede">One natively multimodal model that perceives the world, imagines its futures, and acts to shape them — running a single loop: Perceive → Imagine → Act.</p>
+  <p class="lede">One natively multimodal model that perceives the world, imagines what happens next, and acts on it, all in a single loop: Perceive → Imagine → Act.</p>
 </header>
 
 <nav class="chapter-index" aria-label="Table of contents">
@@ -924,13 +924,13 @@ canvas.lr { display: block; max-width: 100%; height: auto; border: 0.5px solid v
 <section class="chapter" id="ch-thesis">
 <h2><span class="num">Sec. 01</span> <span>The thesis</span></h2>
 
-<p>The next frontier in AI is a single model that understands the physical world well enough to <em>imagine</em> its futures and <em>act</em> to shape them. The path runs through a natively multimodal foundation model — one that perceives, reasons, and generates across all modalities (image, video, text, speech, action) — organized around a three-stage cognitive loop: Perceive → Imagine → Act.</p>
+<p>The next frontier in AI is a single model that understands the physical world well enough to <em>imagine</em> its futures and <em>act</em> to shape them. Getting there takes a natively multimodal foundation model: one that perceives, reasons, and generates across image, video, text, speech and action, organized around a three-stage cognitive loop of Perceive → Imagine → Act.</p>
 
-<p>Biological intelligence follows that loop without thinking about it: observe the world, mentally simulate what should happen, then intervene. Current AI breaks the loop into disconnected pipelines — a perception model here, a planner there, a controller bolted on the end, each trained by a different team on a different dataset. I propose building it as one model.</p>
+<p>Biological intelligence runs that loop without thinking about it: observe the world, mentally simulate what should happen, then intervene. Most current AI systems split it into separate pipelines: a perception model here, a planner there, a controller bolted on the end, each trained by a different team on a different dataset. I propose building it as one model.</p>
 
-<div class="callout">Every major AI capability challenge today — controllable video, computer use, robotics, world simulation, autonomous driving, creative tools — is a special case of <strong>multimodal conditional generation</strong>. One architecture subsumes them all.<sup class="ref"><a href="#ref-19">[19]</a></sup> Improvements to the shared backbone benefit every task at once.</div>
+<div class="callout">Controllable video, computer use, robotics, world simulation, autonomous driving and creative tools are all special cases of <strong>multimodal conditional generation</strong>, so one architecture can cover all of them.<sup class="ref"><a href="#ref-19">[19]</a></sup> Improvements to the shared backbone benefit every task at once.</div>
 
-<p>The rest of this page makes that concrete: the cognitive loop, the mixture-of-transformers architecture that runs it, the staged pretraining recipe, the self-play flywheel, and the unification of today's siloed problems.</p>
+<p>The rest of this page makes that concrete, in order: the cognitive loop, the mixture-of-transformers architecture that runs it, the staged pretraining recipe, the self-play flywheel, and how one model covers problems that are studied separately today.</p>
 </section>
 
 <hr class="section-break">
@@ -939,15 +939,15 @@ canvas.lr { display: block; max-width: 100%; height: auto; border: 0.5px solid v
 <section class="chapter" id="ch-loop">
 <h2><span class="num">Sec. 02</span> <span>Cognitive loop: perceive → imagine → act</span></h2>
 
-<p>Three stages, run in a cycle. Each is inference in the <em>same</em> unified multimodal space — not three separate modules wired together.</p>
+<p>The loop has three stages, run in a cycle. Each one is inference in the <em>same</em> multimodal space; they are not three separate modules wired together.</p>
 
 <ol>
-<li><strong>Perceive.</strong> The model ingests the current state across all modalities — video, audio, proprioception, language — into a unified representation. Perception is inference, not a preprocessing step.</li>
-<li><strong>Imagine.</strong> Before acting, the model thinks in multimodal space. Not just text chain-of-thought, but a <em>mental video</em> of the planned trajectory: predicted proprioception, anticipated contact forces. This multimodal imagination <em>is</em> the world model.<sup class="ref"><a href="#ref-11">[11]</a><a href="#ref-12">[12]</a></sup></li>
-<li><strong>Act.</strong> The model generates whatever output the task requires — motor commands, keyboard/mouse, speech — conditioned on the imagined plan, not on reactive perception alone. The action changes the world, new percepts arrive, and the loop repeats.</li>
+<li><strong>Perceive.</strong> The model takes in the current state across all modalities (video, audio, proprioception, language) and encodes it into one shared representation. Perception is part of inference, not a preprocessing step.</li>
+<li><strong>Imagine.</strong> Before acting, the model thinks in multimodal space. Instead of only a text chain of thought, it produces a <em>mental video</em> of the planned trajectory, along with predicted proprioception and anticipated contact forces. This multimodal imagination <em>is</em> the world model.<sup class="ref"><a href="#ref-11">[11]</a><a href="#ref-12">[12]</a></sup></li>
+<li><strong>Act.</strong> The model generates whatever output the task needs (motor commands, keyboard and mouse input, speech), conditioned on the imagined plan and not only on what it currently perceives. The action changes the world, new percepts arrive, and the loop repeats.</li>
 </ol>
 
-<p>Click a stage below to step through the loop, with the canonical example: a model deciding to pick up a glass.</p>
+<p>Click a stage below to step through the loop on a simple example: a model deciding to pick up a glass.</p>
 
 <div class="widget-caption"><span class="num">Fig. 2.1</span>The Perceive → Imagine → Act loop. Click a node or step through it.</div>
 <div class="widget-container">
@@ -973,7 +973,9 @@ canvas.lr { display: block; max-width: 100%; height: auto; border: 0.5px solid v
 </div>
 </div>
 
-<p>The key idea hiding in the animation: <strong>Imagine and Act use the same generative machinery as Perceive</strong>. Imagining "the hand approaching, fingers closing, the weight shifting" is video + proprioception generation. Acting is action generation. They are not bolted-on heads — they are the same model generating in different output modalities. That is what the next section's architecture buys us.</p>
+<p>The point of the animation is that <strong>Imagine and Act use the same generative machinery as Perceive</strong>. Imagining "the hand approaching, fingers closing, the weight shifting" is video and proprioception generation. Acting is action generation. Neither is a separate head bolted on; both are the same model generating in a different output modality. The architecture in the next section is what makes that possible.</p>
+
+<p>Recent robotics results support this design. <em>World action models</em> that generate future video and actions together, such as DreamZero and GR00T 2, generalize to new tasks much better than vision-language-action models that map observations straight to actions,<sup class="ref"><a href="#ref-41">[41]</a><a href="#ref-42">[42]</a></sup> and training video and actions jointly lets them learn from action-free video.<sup class="ref"><a href="#ref-44">[44]</a><a href="#ref-45">[45]</a></sup> CoT-VLA predicts subgoal images as a visual chain of thought before it acts,<sup class="ref"><a href="#ref-46">[46]</a></sup> and Cosmos Policy turns a pretrained video model into a policy that also predicts future states and values for planning.<sup class="ref"><a href="#ref-43">[43]</a></sup></p>
 </section>
 
 <hr class="section-break">
@@ -982,18 +984,18 @@ canvas.lr { display: block; max-width: 100%; height: auto; border: 0.5px solid v
 <section class="chapter" id="ch-mot">
 <h2><span class="num">Sec. 03</span> <span>One architecture: mixture of transformers</span></h2>
 
-<p>If one model has to perceive <em>and</em> generate images, video, audio, and actions, a single dense network creates a problem: modalities interfere. The statistics of a video frame and a motor command have nothing in common, and forcing the same feed-forward weights to model both means each capability dilutes the other.</p>
+<p>If one model has to perceive <em>and</em> generate images, video, audio, and actions, a single dense network has a problem: the modalities interfere. A video frame and a motor command have nothing in common statistically, and forcing the same feed-forward weights to model both makes each capability worse.</p>
 
-<p>Start with how the model even sees a video frame or a motor command: <strong>everything becomes tokens</strong>. A per-modality encoder maps each input into one shared token space — text by byte-pair encoding, images and video into VAE latent patches, audio into continuous neural-codec latents, actions into discretized or continuous control tokens. The transformer then sees a single interleaved stream, each token tagged with its modality.<sup class="ref"><a href="#ref-3">[3]</a><a href="#ref-8">[8]</a></sup></p>
+<p>First, how does the model see a video frame or a motor command at all? <strong>Everything becomes tokens</strong>. A per-modality encoder maps each input into one shared token space: text through byte-pair encoding, images and video into VAE latent patches, audio into continuous neural-codec latents, and actions into discretized or continuous control tokens. The transformer then sees a single interleaved stream, with each token tagged by its modality.<sup class="ref"><a href="#ref-3">[3]</a><a href="#ref-8">[8]</a></sup></p>
 
-<p>The architecture I use is a <strong>mixture of transformers (MoT)</strong>.<sup class="ref"><a href="#ref-1">[1]</a></sup> The trick is to split the network by <em>modality</em>:</p>
+<p>The architecture I use is a <strong>mixture of transformers (MoT)</strong>,<sup class="ref"><a href="#ref-1">[1]</a></sup> which splits the network by <em>modality</em>:</p>
 
 <ul>
-<li><strong>Every weight is modality-specific.</strong> Each modality gets its own copy of the entire transformer block — the query/key/value and output projections, the feed-forward network, and the RMSNorm layers. Those weights <em>are</em> the experts. A token's modality deterministically selects which expert processes it; there is no learned router.</li>
-<li><strong>Only the attention <em>operation</em> is global.</strong> Each token's Q, K, and V are produced by its own modality's projections, but attention then runs over the combined sequence — every token reads all prior context regardless of modality, so a later video token attends to earlier text and action tokens. The pattern tracks the objective: autoregressive tokens attend <em>causally</em> to the past, while a block of tokens being generated by diffusion attends <em>bidirectionally</em> within itself, conditioned on that causal context.<sup class="ref"><a href="#ref-2">[2]</a><a href="#ref-4">[4]</a><a href="#ref-10">[10]</a></sup> The operation has no weights of its own; it is the wire that makes this <em>one</em> model, while every learnable parameter stays modality-specific.</li>
+<li><strong>Every weight is modality-specific.</strong> Each modality gets its own copy of the whole transformer block: the query, key, value and output projections, the feed-forward network, and the RMSNorm layers. Those weights <em>are</em> the experts. A token's modality decides which expert processes it, so there is no learned router.</li>
+<li><strong>Only the attention <em>operation</em> is global.</strong> Each token's Q, K and V come from its own modality's projections, but attention then runs over the combined sequence. Every token reads all prior context regardless of modality, so a later video token attends to earlier text and action tokens. The attention pattern depends on the objective: autoregressive tokens attend <em>causally</em> to the past, while a block of tokens being generated by diffusion attends <em>bidirectionally</em> within itself, conditioned on that causal context.<sup class="ref"><a href="#ref-2">[2]</a><a href="#ref-4">[4]</a><a href="#ref-10">[10]</a></sup> The operation has no weights of its own. It is what makes this <em>one</em> model, while every learnable parameter stays modality-specific.</li>
 </ul>
 
-<p>The experts share no weights — only a single representational space they read and write through global attention; that shared space is the <em>unified multimodal space</em> the loop runs in. Concretely, for token <em>i</em> with modality <em>m<sub>i</sub></em>, every projection carries the modality subscript while attention mixes across the whole sequence:</p>
+<p>The experts share no weights. What they share is a single representational space that they read and write through global attention, and that space is the <em>unified multimodal space</em> the loop runs in. Concretely, for token <em>i</em> with modality <em>m<sub>i</sub></em>, every projection carries the modality subscript, while attention mixes across the whole sequence:</p>
 
 <div class="eqn">\[
 \begin{aligned}
@@ -1004,11 +1006,11 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 \end{aligned}
 \]</div>
 
-<p>Here <em>𝒩(i)</em> is the attention mask — every earlier token, plus the rest of <em>i</em>’s own diffusion block when <em>i</em> is being generated. Every learnable matrix carries the subscript <em>m<sub>i</sub></em>. The attention coefficients <em>α<sub>ij</sub></em> are activations, not parameters — computed at runtime — and the mixing they perform runs globally across modalities, which is exactly what lets one modality's tokens read another's.</p>
+<p>Here <em>𝒩(i)</em> is the attention mask: every earlier token, plus the rest of <em>i</em>’s own diffusion block when <em>i</em> is being generated. Every learnable matrix carries the subscript <em>m<sub>i</sub></em>. The attention coefficients <em>α<sub>ij</sub></em> are activations computed at runtime, not parameters, and they mix information across all modalities. That is how one modality's tokens read another's.</p>
 
-<p>The payoff shows up in the next section: because every weight a token touches lives in its modality's expert, you can <strong>freeze an entire expert</strong> — its attention projections included — while training another, and global attention still lets the new expert read everything the frozen ones know.</p>
+<p>This matters for the next section. Because every weight a token touches lives in its modality's expert, you can <strong>freeze an entire expert</strong>, attention projections included, while training another, and global attention still lets the new expert read everything the frozen ones know. LMFusion does exactly this to add image generation to a frozen Llama, and found that giving each modality its own attention projections, not just its own feed-forward layers, beats sharing them.<sup class="ref"><a href="#ref-37">[37]</a></sup> Motus uses the same layout for understanding, video-generation and action experts.<sup class="ref"><a href="#ref-38">[38]</a></sup></p>
 
-<p>Toggle modalities below to see how a mixed-modality sequence flows through global attention and out to its experts. Every perceived token — whatever its modality — is read by the understanding expert, which also writes text; each generated continuous modality goes to its own generation expert.</p>
+<p>Toggle modalities below to see how a mixed-modality sequence flows through global attention and out to its experts. Every perceived token, whatever its modality, is read by the understanding expert, which also writes text. Each generated continuous modality goes to its own generation expert.</p>
 
 <div class="widget-caption"><span class="num">Fig. 3.1</span>MoT forward pass: global attention, per-modality experts. Toggle which modalities are perceived and which are generated.</div>
 <div class="widget-container">
@@ -1026,7 +1028,7 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 </div>
 </div>
 
-<p>Notice that the attention <em>operation</em> never changes — only which modality experts (and therefore which Q/K/V, output, FFN, and norm weights) are present and active. Perceive text and images and generate only text, and you have a vision-language understanding model. Generate actions and the same backbone becomes an agent. <strong>One model, reconfigured by which experts are switched on.</strong></p>
+<p>The attention <em>operation</em> never changes; only the set of active modality experts (and with them the Q/K/V, output, FFN and norm weights) does. Perceive text and images and generate only text, and you have a vision-language understanding model. Generate actions and the same backbone becomes an agent. <strong>It is one model, reconfigured by which experts are switched on.</strong></p>
 </section>
 
 <hr class="section-break">
@@ -1035,7 +1037,7 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 <section class="chapter" id="ch-recipe">
 <h2><span class="num">Sec. 04</span> <span>The pretraining recipe: a staged curriculum</span></h2>
 
-<p>The recipe mirrors how we train LLMs, but extends it into multimodal space.<sup class="ref"><a href="#ref-19">[19]</a></sup> Understanding is autoregressive next-token prediction; generation uses the objective each modality calls for — diffusion for continuous signals like image, video, audio, and continuous motor control<sup class="ref"><a href="#ref-2">[2]</a></sup> — so the same backbone is autoregressive where it perceives and diffusion where it generates. Summed over the understanding token positions <em>𝒰</em> and the generation positions <em>𝒢</em>, one pretraining loss carries both objectives:</p>
+<p>The recipe follows how we train LLMs and extends it to multimodal data.<sup class="ref"><a href="#ref-19">[19]</a></sup> Understanding uses autoregressive next-token prediction. Generation uses whatever objective suits each modality, which for continuous signals like image, video, audio and continuous motor control is diffusion.<sup class="ref"><a href="#ref-2">[2]</a></sup> The same backbone is therefore autoregressive where it perceives and diffusion-based where it generates. Summed over the understanding token positions <em>𝒰</em> and the generation positions <em>𝒢</em>, a single pretraining loss carries both objectives:</p>
 
 <div class="eqn">\[
 \mathcal{L} \;=\;
@@ -1044,14 +1046,14 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 \underbrace{\sum_{i\in\mathcal{G}}\mathbb{E}_{t,\epsilon}\big\|\,\epsilon - \epsilon_\theta\big(x_i^{(t)},\,t \mid c_i\big)\big\|^2}_{\text{diffusion — generate}}
 \]</div>
 
-<p>where <em>c<sub>i</sub></em> is the multimodal context attended to by token <em>i</em>, and <em>λ</em> balances the two objectives, which live on different scales. You do not learn to perceive, imagine, and act all at once: generation is harder than understanding, and each generative capability builds on the one before it. So pretraining climbs a ladder:</p>
+<p>where <em>c<sub>i</sub></em> is the multimodal context that token <em>i</em> attends to, and <em>λ</em> balances the two objectives, which live on different scales. The model does not learn to perceive, imagine and act all at once. Generation is harder than understanding, and each generative capability builds on the one before it, so pretraining climbs a ladder:</p>
 
 <div class="math-display" style="font-family: var(--font-mono); text-align:center; margin:1.4rem 0; font-size:0.95rem;">MM understanding → image generation → video / audio generation → action generation</div>
 
 <p>Two rules govern the climb:</p>
 <ul>
-<li><strong>Add new experts at each stage.</strong> Each stage introduces one or more new MoT generation experts (Sec. 3) — one in most stages, two (video and audio) in stage 3 — on top of everything learned so far.</li>
-<li><strong>Freeze everything earlier.</strong> When training a later generation component, the earlier components are frozen. Only the newest experts learn. The one exception is the final low-LR anneal (below), which unfreezes the whole stack for a short polish on high-quality data.</li>
+<li><strong>Add new experts at each stage.</strong> Each stage adds new MoT generation experts (Sec. 3) on top of everything learned so far: one in most stages, and two (video and audio) in stage 3.</li>
+<li><strong>Freeze everything earlier.</strong> While a later generation component trains, the earlier components stay frozen, and only the newest experts learn. The one exception is the final low-LR anneal (below), which unfreezes the whole stack for a short polish on high-quality data.</li>
 </ul>
 
 <p>Formally, at stage <em>s</em> only the new experts' parameters <em>θ<sub>s</sub></em> are trained, with every earlier expert held fixed:</p>
@@ -1060,7 +1062,7 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 \theta_s^{\star} = \arg\min_{\theta_s}\ \mathcal{L}_s\big(\theta_s \,;\, \underbrace{\theta_1^{\star},\dots,\theta_{s-1}^{\star}}_{\text{frozen}}\big)
 \]</div>
 
-<p>Step through the four stages below. Watch which experts are <em>training</em>, which are <em>frozen</em>, and which haven't been added yet. Global attention is along for the ride the whole time.</p>
+<p>Step through the four stages below to see which experts are <em>training</em>, which are <em>frozen</em>, and which haven't been added yet. Global attention stays active throughout.</p>
 
 <div class="widget-caption"><span class="num">Fig. 4.1</span>The staged pretraining curriculum. Each stage trains its new experts and freezes the rest.</div>
 <div class="widget-container">
@@ -1083,11 +1085,11 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 <details class="deep">
 <summary><span class="deep-n">01</span><span class="deep-q">Why this order?</span><span class="deep-toggle" aria-hidden="true"></span></summary>
 <div class="deep-body">
-<p>The sequence is not arbitrary — each arrow is a dependency:</p>
+<p>The order matters, because each step depends on the one before it:</p>
 <ul>
 <li><strong>Understanding before generation.</strong> You cannot imagine a coherent future until you can perceive the present. Stage 1 builds the perceptual prior that everything conditions on.</li>
-<li><strong>Image before video.</strong> A video is images over time. The video expert is initialized from the trained image expert's weights, inheriting its spatial priors, and attends to the frozen image expert's representations — so it mainly has to learn temporal dynamics, a much smaller lift than learning pixels and motion together.</li>
-<li><strong>Generation before action.</strong> Action is conditioned on <em>imagination</em> (Sec. 2). The model must be able to roll out a predicted video/proprioception trajectory before it can choose a motor command that achieves it. So the action expert comes last, reading from a frozen world model — the same pattern as action heads trained on top of frozen backbone features.<sup class="ref"><a href="#ref-23">[23]</a><a href="#ref-27">[27]</a></sup></li>
+<li><strong>Image before video.</strong> A video is images over time. The video expert is initialized from the trained image expert's weights, inheriting its spatial priors, and attends to the frozen image expert's representations. It therefore mainly has to learn temporal dynamics, which is much easier than learning pixels and motion together.</li>
+<li><strong>Generation before action.</strong> Action is conditioned on <em>imagination</em> (Sec. 2). The model must be able to roll out a predicted video/proprioception trajectory before it can choose a motor command that achieves it. So the action expert comes last, reading from a frozen world model. This is the same pattern as action heads trained on top of frozen backbone features.<sup class="ref"><a href="#ref-23">[23]</a><a href="#ref-27">[27]</a></sup></li>
 </ul>
 </div>
 </details>
@@ -1095,29 +1097,31 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 <details class="deep">
 <summary><span class="deep-n">02</span><span class="deep-q">The data pyramid</span><span class="deep-toggle" aria-hidden="true"></span></summary>
 <div class="deep-body">
-<p>Staging is also the only practical option, because <strong>data gets scarcer at every stage</strong>. The corpus of text, images, video, and audio for <em>understanding</em> is internet-scale. Paired data for high-quality image <em>generation</em> is smaller; video and audio generation smaller still; and action data — robot trajectories, labeled screen recordings, driving logs — is the scarcest of all. Each stage has far less unique data than the one before, so later stages repeat theirs over more epochs. So we spend the abundant data first to build the strongest possible backbone, then climb into the data-poor regimes on top of it.</p>
+<p>Staging is also the only practical option, because <strong>data gets scarcer at every stage</strong>. The text, image, video and audio data for <em>understanding</em> is internet-scale. Paired data for high-quality image <em>generation</em> is smaller, video and audio generation data smaller still, and action data (robot trajectories, labeled screen recordings, driving logs) is the scarcest of all. Each stage has far less unique data than the one before, so later stages repeat their data over more epochs. The plan is to spend the abundant data first to build the strongest possible backbone, then move into the data-poor stages on top of it.</p>
 </div>
 </details>
 
 <details class="deep">
 <summary><span class="deep-n">03</span><span class="deep-q">Why freeze?</span><span class="deep-toggle" aria-hidden="true"></span></summary>
 <div class="deep-body">
-<p>Freezing earlier components does three things at once:</p>
+<p>Freezing earlier components does three things:</p>
 <ul>
-<li><strong>No catastrophic forgetting.</strong> Hard-won perception and image priors can't be eroded by the noisier gradients of a new, harder generative task. This matters most because of the data pyramid: if everything trained jointly, the tiny action dataset would be swamped by — and would perturb — the enormous understanding corpus. Freezing lets the data-poor expert learn from a strong backbone without risking the data-rich capabilities.</li>
+<li><strong>No catastrophic forgetting.</strong> Hard-won perception and image priors can't be eroded by the noisier gradients of a new, harder generative task. This matters most because of the data pyramid. If everything trained jointly, the tiny action dataset would be swamped by the enormous understanding corpus, and would also perturb it. Freezing lets the data-poor expert learn from a strong backbone without putting the data-rich capabilities at risk.</li>
 <li><strong>Clean credit assignment.</strong> The newest expert is the only thing learning, so every gradient is attributable to it. Nothing else can drift to "explain away" its errors.</li>
-<li><strong>Cheaper training.</strong> A frozen expert is just a forward pass — no optimizer state, no backward pass through its weights. Each later stage is far cheaper than training the whole stack jointly.</li>
+<li><strong>Cheaper training.</strong> A frozen expert only needs a forward pass, with no optimizer state and no backward pass through its weights. Each later stage is far cheaper than training the whole stack jointly.</li>
 </ul>
-<p>Because every weight — attention projections included — lives inside a modality expert, freezing an expert freezes its Q/K/V too. The global attention operation has no parameters of its own; it simply lets each newly added expert read and write through the frozen experts' representations.</p>
+<p>Because every weight, attention projections included, lives inside a modality expert, freezing an expert also freezes its Q/K/V. The global attention operation has no parameters of its own; it simply lets each newly added expert read and write through the frozen experts' representations.</p>
+
+<p>Training understanding first and then adding generation on a frozen backbone is well supported: it preserves understanding while reaching strong generation quality.<sup class="ref"><a href="#ref-37">[37]</a><a href="#ref-39">[39]</a><a href="#ref-40">[40]</a></sup> Whether to freeze at the action stage is less settled (see <a href="#open-questions">Open questions</a>).</p>
 </div>
 </details>
 
 <details class="deep">
 <summary><span class="deep-n">04</span><span class="deep-q">The learning-rate schedule</span><span class="deep-toggle" aria-hidden="true"></span></summary>
 <div class="deep-body">
-<p>All of this rides on a single learning-rate schedule with three phases: a short <strong>warm-up</strong> that ramps the LR to its peak, a long <strong>constant-LR</strong> (CLR) plateau that does the bulk of the work, and a <strong>ramp-down</strong> that anneals the LR toward zero. The staged curriculum maps directly onto it. The first <strong>50% of the CLR plateau is understanding only</strong> — the data-rich foundation — and the generation stages (image, then video/audio, then action) are layered into the second half. The ramp-down is reserved for <strong>high-quality data across every modality</strong>, unfreezing and polishing the whole stack as the LR decays toward zero.</p>
+<p>All of this runs on a single learning-rate schedule with three phases: a short <strong>warm-up</strong> that ramps the LR to its peak, a long <strong>constant-LR</strong> (CLR) plateau that does most of the work, and a <strong>ramp-down</strong> that anneals the LR toward zero. The staged curriculum maps onto it directly. The first <strong>50% of the CLR plateau is understanding only</strong>, building the data-rich foundation, and the generation stages (image, then video and audio, then action) are layered into the second half. The ramp-down is reserved for <strong>high-quality data across every modality</strong>, and it unfreezes and polishes the whole stack as the LR decays toward zero.</p>
 
-<p>Scrub through a full pretraining run below — or hit play. The shaded bands show which data is mixed in; the readout tracks the LR, the data, and which expert is learning at that point.</p>
+<p>Scrub through a full pretraining run below, or press play. The shaded bands show which data is mixed in, and the readout shows the LR, the data, and which expert is learning at that point.</p>
 
 <div class="widget-caption"><span class="num">Fig. 4.2</span>The pretraining LR schedule, with the staged data mix laid over it.</div>
 <div class="widget-container">
@@ -1145,7 +1149,7 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 </details>
 </div>
 
-<div class="callout">The staged-and-frozen recipe turns one terrifying joint-training problem into four tractable ones. Each stage asks a single, well-posed question — <em>given everything I already know, how do I generate this one new modality?</em> — and answers it without disturbing the rest.</div>
+<div class="callout">Staging and freezing turns one very hard joint-training problem into four tractable ones. Each stage answers a single, well-posed question, <em>given everything I already know, how do I generate this one new modality?</em>, without disturbing the rest.</div>
 </section>
 
 <hr class="section-break">
@@ -1154,17 +1158,17 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 <section class="chapter" id="ch-flywheel">
 <h2><span class="num">Sec. 05</span> <span>Post-training &amp; the physics flywheel</span></h2>
 
-<p>Pretraining learns the prior over how the multimodal world works. Two stages turn that prior into a capable agent:</p>
+<p>Pretraining learns a prior over how the multimodal world works. Two more stages turn that prior into a capable agent:</p>
 <ul>
-<li><strong>Post-training (SFT).</strong> Supervised fine-tuning on curated Perceive → Imagine → Act demonstrations, with explicit multimodal reasoning traces — the imagination made legible.</li>
-<li><strong>RL via self-play in simulation</strong> with automatic reward signals. This is where the model becomes <em>self-improving</em>.</li>
+<li><strong>Post-training (SFT).</strong> Supervised fine-tuning on curated Perceive → Imagine → Act demonstrations with explicit multimodal reasoning traces, which make the imagination step visible.</li>
+<li><strong>RL via self-play in simulation</strong> with automatic reward signals. This is the stage where the model becomes <em>self-improving</em>.</li>
 </ul>
 
 <p>In simulation, the model runs its full loop and grades itself automatically on three questions:</p>
 <ul>
-<li><strong>Did what I imagined actually happen?</strong> — imagination accuracy.</li>
-<li><strong>Did I succeed?</strong> — task completion.</li>
-<li><strong>Does my prediction violate physics?</strong> — consistency, checked against engine constraints. Call it <em>RL from physics feedback</em> (RLPF).</li>
+<li><strong>Did what I imagined actually happen?</strong> This measures imagination accuracy.</li>
+<li><strong>Did I succeed?</strong> This measures task completion.</li>
+<li><strong>Does my prediction violate physics?</strong> This measures consistency, checked against the physics engine's constraints. Call it <em>RL from physics feedback</em> (RLPF).</li>
 </ul>
 
 <p>Self-play maximizes expected return under a composite reward that folds these together:</p>
@@ -1176,21 +1180,23 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 
 <p>with <em>R</em><sub>imag</sub> the imagination accuracy and <em>R</em><sub>phys</sub> the physics-consistency term (RLPF).</p>
 
-<p>Trace one lap to see why it <em>compounds</em>. A better world model makes the model's imagination more accurate, so it can plan against a mental simulation it trusts — better plans. Better plans yield better actions, which succeed more often. Those successful rollouts ("this plan led to this outcome") are exactly the labeled examples you want, so they become richer training data — which trains an even better world model. Each lap raises the floor for the next.</p>
+<p>Follow one lap to see why it <em>compounds</em>. A better world model makes the model's imagination more accurate, so it can plan against a mental simulation it trusts, which gives better plans. Better plans lead to better actions, which succeed more often. Those successful rollouts ("this plan led to this outcome") are exactly the labeled examples you want, so they become new training data, which trains a better world model. Each lap raises the floor for the next.</p>
 
 <div class="deep-dives">
 <div class="deep-label">Going deeper · optional</div>
 <details class="deep">
 <summary><span class="deep-q">Why physics, not just text rewards?</span><span class="deep-toggle" aria-hidden="true"></span></summary>
 <div class="deep-body">
-<p>Text models can self-improve this way too — but only where an automatic grader exists. Math has checkable answers, code has unit tests, and RL from verifiable rewards has driven much of the 2025–26 progress in exactly those domains.<sup class="ref"><a href="#ref-29">[29]</a><a href="#ref-31">[31]</a><a href="#ref-32">[32]</a><a href="#ref-34">[34]</a></sup> Two things limit it. First, <strong>breadth</strong>: verifiable graders cover a narrow slice of what we care about, and everything else falls back on learned proxies — reward models, LLM judges — which are themselves models that can be reward-hacked and carry no ground truth about the physical world. Second, <strong>what the signal improves</strong>: a unit test sharpens a policy, but it doesn't teach the model how the world works. Physics fixes both. It is a broad, grounded grader across the entire embodied space — did the glass actually lift? did the motion obey gravity? — and that signal flows back into the world model itself. Physics is to physical reality what unit tests are to code.</p>
+<p>Text models can self-improve this way too, but only where an automatic grader exists. Math has checkable answers, code has unit tests, and RL from verifiable rewards has driven much of the 2025–26 progress in exactly those domains.<sup class="ref"><a href="#ref-29">[29]</a><a href="#ref-31">[31]</a><a href="#ref-32">[32]</a><a href="#ref-34">[34]</a></sup> Two things limit it. The first is <strong>breadth</strong>: verifiable graders cover a narrow slice of what we care about, and everything else falls back on learned proxies such as reward models and LLM judges. Those are themselves models, so they can be reward-hacked, and they carry no ground truth about the physical world. The second is <strong>what the signal improves</strong>: a unit test sharpens a policy, but it doesn't teach the model how the world works. Physics addresses both. It is a broad, grounded grader across the whole embodied space (did the glass actually lift? did the motion obey gravity?), and its signal flows back into the world model itself. Physics plays the role for physical reality that unit tests play for code.</p>
 </div>
 </details>
 </div>
 
-<p>The catch is that the whole loop runs <em>inside</em> a simulation, so its ceiling is <strong>simulation fidelity</strong>. Train against a simulator that gets physics wrong and the model learns from a lie — the rewards are noise and nothing compounds. And neither obvious option is enough on its own: a hand-built physics engine is accurate but can't render the visual richness of the real world, while real video is realistic but you can't act inside it. The essential ingredient is therefore a <em>learned</em> world simulator — trained on real video for realism and interactivity,<sup class="ref"><a href="#ref-13">[13]</a></sup> and corrected by physics engines for physical consistency.<sup class="ref"><a href="#ref-20">[20]</a></sup></p>
+<p>The catch is that the whole loop runs <em>inside</em> a simulation, so its ceiling is <strong>simulation fidelity</strong>. Train against a simulator that gets physics wrong and the model learns from false feedback: the rewards are noise and nothing compounds. Neither obvious option works on its own. A hand-built physics engine is accurate but can't render the visual richness of the real world, and real video is realistic but you can't act inside it. What's needed is a <em>learned</em> world simulator, trained on real video for realism and interactivity<sup class="ref"><a href="#ref-13">[13]</a></sup> and corrected by physics engines for physical consistency.<sup class="ref"><a href="#ref-20">[20]</a></sup></p>
 
-<p>Drag the fidelity slider to see how it gates the compounding rate.</p>
+<p>Recent work shows both sides of this. Dreamer 4 obtained diamonds in Minecraft purely by training inside a learned world model,<sup class="ref"><a href="#ref-48">[48]</a></sup> SIMA 2 improves itself in worlds generated by Genie 3,<sup class="ref"><a href="#ref-51">[51]</a></sup> and learned video simulators have raised real-robot success rates when used to post-train robot policies.<sup class="ref"><a href="#ref-49">[49]</a><a href="#ref-50">[50]</a></sup> WoVR also shows the failure mode: policies learn to exploit the world model's hallucinations unless rollouts are kept short and the simulator is updated alongside the policy.<sup class="ref"><a href="#ref-50">[50]</a></sup> Physics feedback has started to appear on the generation side, as rewards that push video models toward correct free fall and Newtonian motion.<sup class="ref"><a href="#ref-52">[52]</a><a href="#ref-53">[53]</a></sup> RLPF as described here, with a physics engine grading the model's own imagined rollouts, is still a proposal; I haven't seen it done at scale. Real-world RL is a complement rather than a replacement: π*<sub>0.6</sub> and GR00T 2 both improve from deployment experience on real robots.<sup class="ref"><a href="#ref-42">[42]</a><a href="#ref-47">[47]</a></sup></p>
+
+<p>Drag the fidelity slider to see how it limits the compounding rate.</p>
 
 <div class="widget-caption"><span class="num">Fig. 5.1</span>The self-play flywheel. Simulation fidelity gates how fast capability compounds.</div>
 <div class="widget-container">
@@ -1216,7 +1222,7 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 </div>
 </div>
 
-<p>Low fidelity and the flywheel spins without going anywhere — capability stays flat; high fidelity and each cycle multiplies the last. The whole strategy lives or dies on the quality of the imagined world.</p>
+<p>At low fidelity the flywheel spins without making progress, and capability stays flat. At high fidelity each cycle multiplies the last. The whole strategy depends on the quality of the imagined world.</p>
 </section>
 
 <hr class="section-break">
@@ -1225,9 +1231,9 @@ y_i &= h_i + \mathrm{FFN}_{m_i}\!\big(\mathrm{Norm}'_{m_i}(h_i)\big)
 <section class="chapter" id="ch-unify">
 <h2><span class="num">Sec. 06</span> <span>One model, many problems</span></h2>
 
-<p>Here is the payoff of building it as one model. Every major AI capability challenge is a different <em>route</em> through the same architecture — a particular choice of input modalities and output modality. Pick inputs and an output below to see which of today's siloed research problems you've just described. Familiar combinations name an established task; the rest are tagged <em>potential application</em> — routes the same model could serve, with no household name yet.</p>
+<p>This is where building it as one model pays off. Each major AI capability is a different <em>route</em> through the same architecture, meaning a particular choice of input modalities and output modality. Pick inputs and an output below to see which of today's separately studied research problems you've just described. Familiar combinations name an established task. The rest are tagged <em>potential application</em>: routes the same model could serve that don't have a common name yet.</p>
 
-<p>Each is the same conditional distribution — choose which modality streams are given and which are generated:</p>
+<p>Each one is the same conditional distribution, differing only in which modality streams are given and which are generated:</p>
 
 <div class="eqn">\[
 y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
@@ -1252,7 +1258,16 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
 </div>
 </div>
 
-<p>Today each of these is a separate model, dataset, and research community. The Perceive → Imagine → Act framework unifies them as different routes through one architecture — and improvements to the shared backbone benefit every task simultaneously. That is the whole bet: <strong>build the multimodal mind once, and every capability comes along for the ride.</strong></p>
+<p>Today most of these still have their own models, datasets and research communities, although video and action are already merging in world action models.<sup class="ref"><a href="#ref-41">[41]</a><a href="#ref-42">[42]</a></sup> The Perceive → Imagine → Act framework treats them as different routes through one architecture, so improvements to the shared backbone help every task at once. That is the bet: <strong>build the multimodal mind once, and every capability benefits.</strong></p>
+
+<h3 id="open-questions">Open questions</h3>
+
+<p>Three parts of this design are still contested.</p>
+<ul>
+<li><strong>Pixels or latents.</strong> Imagination does not have to be rendered. V-JEPA 2 plans in a learned latent space, and in a direct comparison it beat planning with a video-generation model while taking about 15× less time per action.<sup class="ref"><a href="#ref-54">[54]</a></sup> DRILL finds that a world model with lower pixel error can produce worse policy updates.<sup class="ref"><a href="#ref-55">[55]</a></sup> The loop may work best if the model imagines in latent space and decodes pixels only when someone needs to see them.</li>
+<li><strong>Freezing or insulating.</strong> Freezing is well supported for adding generation on top of understanding,<sup class="ref"><a href="#ref-37">[37]</a><a href="#ref-39">[39]</a><a href="#ref-40">[40]</a></sup> but most world action models fine-tune the video backbone together with the action head.<sup class="ref"><a href="#ref-41">[41]</a><a href="#ref-43">[43]</a></sup> Stopping the action expert's gradients from reaching the backbone, as π<sub>0.5</sub>-style models do,<sup class="ref"><a href="#ref-47">[47]</a></sup> may be the better default for the action stage.</li>
+<li><strong>Simulator exploitation.</strong> A policy trained inside a learned simulator will find its errors.<sup class="ref"><a href="#ref-50">[50]</a></sup> How much physics-engine feedback it takes to keep the flywheel honest is an open empirical question.</li>
+</ul>
 </section>
 
 <hr class="section-break">
@@ -1261,7 +1276,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
 <section class="chapter references" id="ch-refs">
 <h2><span class="num">Refs</span> <span>Related work</span></h2>
 
-<p>This essay synthesizes several lines of work. The architecture draws on sparse, modality-decoupled transformers and unified autoregressive-plus-diffusion models;<sup class="ref"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-3">[3]</a><a href="#ref-4">[4]</a><a href="#ref-5">[5]</a><a href="#ref-6">[6]</a><a href="#ref-7">[7]</a><a href="#ref-8">[8]</a><a href="#ref-9">[9]</a><a href="#ref-10">[10]</a></sup> the cognitive loop and physics flywheel build on the world-models tradition;<sup class="ref"><a href="#ref-11">[11]</a><a href="#ref-12">[12]</a><a href="#ref-13">[13]</a><a href="#ref-14">[14]</a><a href="#ref-15">[15]</a><a href="#ref-16">[16]</a><a href="#ref-17">[17]</a><a href="#ref-18">[18]</a></sup> and the physical-AI framing tracks the wave of world foundation models from 2025–26.<sup class="ref"><a href="#ref-19">[19]</a><a href="#ref-20">[20]</a><a href="#ref-21">[21]</a><a href="#ref-22">[22]</a><a href="#ref-23">[23]</a><a href="#ref-24">[24]</a><a href="#ref-25">[25]</a><a href="#ref-26">[26]</a><a href="#ref-27">[27]</a><a href="#ref-28">[28]</a></sup> Some of it — most directly NVIDIA’s Cosmos 3,<sup class="ref"><a href="#ref-19">[19]</a></sup> published after the first version of this essay — arrived at strikingly similar conclusions: a mixture-of-transformers design that unifies understanding, world generation, and action for physical AI. The self-play training loop draws on reinforcement learning from verifiable rewards and modern post-training,<sup class="ref"><a href="#ref-29">[29]</a><a href="#ref-30">[30]</a><a href="#ref-31">[31]</a><a href="#ref-32">[32]</a><a href="#ref-33">[33]</a><a href="#ref-34">[34]</a></sup> and on the self-play-and-planning lineage.<sup class="ref"><a href="#ref-35">[35]</a><a href="#ref-36">[36]</a></sup></p>
+<p>This essay synthesizes several lines of work. The architecture draws on sparse, modality-decoupled transformers and unified autoregressive-plus-diffusion models;<sup class="ref"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-3">[3]</a><a href="#ref-4">[4]</a><a href="#ref-5">[5]</a><a href="#ref-6">[6]</a><a href="#ref-7">[7]</a><a href="#ref-8">[8]</a><a href="#ref-9">[9]</a><a href="#ref-10">[10]</a></sup> the cognitive loop and physics flywheel build on the world-models tradition;<sup class="ref"><a href="#ref-11">[11]</a><a href="#ref-12">[12]</a><a href="#ref-13">[13]</a><a href="#ref-14">[14]</a><a href="#ref-15">[15]</a><a href="#ref-16">[16]</a><a href="#ref-17">[17]</a><a href="#ref-18">[18]</a></sup> and the physical-AI framing tracks the wave of world foundation models from 2025–26.<sup class="ref"><a href="#ref-19">[19]</a><a href="#ref-20">[20]</a><a href="#ref-21">[21]</a><a href="#ref-22">[22]</a><a href="#ref-23">[23]</a><a href="#ref-24">[24]</a><a href="#ref-25">[25]</a><a href="#ref-26">[26]</a><a href="#ref-27">[27]</a><a href="#ref-28">[28]</a></sup> Some of this work reached very similar conclusions, most directly NVIDIA’s Cosmos 3,<sup class="ref"><a href="#ref-19">[19]</a></sup> published after the first version of this essay: a mixture-of-transformers design that unifies understanding, world generation, and action for physical AI. The self-play training loop draws on reinforcement learning from verifiable rewards and modern post-training,<sup class="ref"><a href="#ref-29">[29]</a><a href="#ref-30">[30]</a><a href="#ref-31">[31]</a><a href="#ref-32">[32]</a><a href="#ref-33">[33]</a><a href="#ref-34">[34]</a></sup> and on the self-play-and-planning lineage.<sup class="ref"><a href="#ref-35">[35]</a><a href="#ref-36">[36]</a></sup> The 2025–26 work discussed in the sections above covers unified models with modular experts,<sup class="ref"><a href="#ref-37">[37]</a><a href="#ref-38">[38]</a><a href="#ref-39">[39]</a><a href="#ref-40">[40]</a></sup> world action models,<sup class="ref"><a href="#ref-41">[41]</a><a href="#ref-42">[42]</a><a href="#ref-43">[43]</a><a href="#ref-44">[44]</a><a href="#ref-45">[45]</a><a href="#ref-46">[46]</a><a href="#ref-47">[47]</a></sup> training inside learned simulators and with physics rewards,<sup class="ref"><a href="#ref-48">[48]</a><a href="#ref-49">[49]</a><a href="#ref-50">[50]</a><a href="#ref-51">[51]</a><a href="#ref-52">[52]</a><a href="#ref-53">[53]</a></sup> and latent-space alternatives to pixel generation.<sup class="ref"><a href="#ref-54">[54]</a><a href="#ref-55">[55]</a></sup></p>
 
 <div class="r-group">Unified multimodal architectures</div>
 <ol>
@@ -1319,6 +1334,41 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
 <li id="ref-36">J. Schrittwieser et al. (DeepMind). <a href="https://arxiv.org/abs/1911.08265"><span class="r-title">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)</span></a>. <span class="r-venue">Nature, 2020. arXiv:1911.08265.</span></li>
 </ol>
 
+<div class="r-group">Unified models with modular experts (2025–26)</div>
+<ol>
+<li id="ref-37">W. Shi, X. Han, C. Zhou et al.. <a href="https://arxiv.org/abs/2412.15188"><span class="r-title">LMFusion: Adapting Pretrained Language Models for Multimodal Generation</span></a>. <span class="r-venue">NeurIPS, 2025. arXiv:2412.15188.</span></li>
+<li id="ref-38">H. Bi et al.. <a href="https://arxiv.org/abs/2512.13030"><span class="r-title">Motus: A Unified Latent Action World Model</span></a>. <span class="r-venue">2025. arXiv:2512.13030.</span></li>
+<li id="ref-39">J. Chen et al. (Salesforce). <a href="https://arxiv.org/abs/2505.09568"><span class="r-title">BLIP3-o: A Family of Fully Open Unified Multimodal Models: Architecture, Training and Dataset</span></a>. <span class="r-venue">2025. arXiv:2505.09568.</span></li>
+<li id="ref-40">X. Pan et al.. <a href="https://arxiv.org/abs/2504.06256"><span class="r-title">Transfer between Modalities with MetaQueries</span></a>. <span class="r-venue">2025. arXiv:2504.06256.</span></li>
+</ol>
+
+<div class="r-group">World action models</div>
+<ol>
+<li id="ref-41">S. Ye et al. (NVIDIA). <a href="https://arxiv.org/abs/2602.15922"><span class="r-title">World Action Models are Zero-shot Policies (DreamZero)</span></a>. <span class="r-venue">2026. arXiv:2602.15922.</span></li>
+<li id="ref-42">NVIDIA. <a href="https://research.nvidia.com/labs/gear/gr00t-2/"><span class="r-title">GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation</span></a>. <span class="r-venue">Project page, 2026.</span></li>
+<li id="ref-43">M. J. Kim et al.. <a href="https://arxiv.org/abs/2601.16163"><span class="r-title">Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning</span></a>. <span class="r-venue">ICLR, 2026. arXiv:2601.16163.</span></li>
+<li id="ref-44">C. Zhu et al.. <a href="https://arxiv.org/abs/2504.02792"><span class="r-title">Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets</span></a>. <span class="r-venue">2025. arXiv:2504.02792.</span></li>
+<li id="ref-45">S. Li, Y. Gao, D. Sadigh, S. Song. <a href="https://arxiv.org/abs/2503.00200"><span class="r-title">Unified Video Action Model (UVA)</span></a>. <span class="r-venue">RSS, 2025. arXiv:2503.00200.</span></li>
+<li id="ref-46">Q. Zhao et al.. <a href="https://arxiv.org/abs/2503.22020"><span class="r-title">CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models</span></a>. <span class="r-venue">2025. arXiv:2503.22020.</span></li>
+<li id="ref-47">Physical Intelligence. <a href="https://arxiv.org/abs/2511.14759"><span class="r-title">π*<sub>0.6</sub>: a VLA That Learns From Experience</span></a>. <span class="r-venue">RSS, 2026. arXiv:2511.14759.</span></li>
+</ol>
+
+<div class="r-group">Learned simulators &amp; physics rewards</div>
+<ol>
+<li id="ref-48">D. Hafner, W. Yan, T. Lillicrap. <a href="https://arxiv.org/abs/2509.24527"><span class="r-title">Training Agents Inside of Scalable World Models (Dreamer 4)</span></a>. <span class="r-venue">2025. arXiv:2509.24527.</span></li>
+<li id="ref-49">Y. Guo, L. X. Shi, J. Chen, C. Finn. <a href="https://arxiv.org/abs/2510.10125"><span class="r-title">Ctrl-World: A Controllable Generative World Model for Robot Manipulation</span></a>. <span class="r-venue">2025. arXiv:2510.10125.</span></li>
+<li id="ref-50">Z. Jiang et al.. <a href="https://arxiv.org/abs/2602.13977"><span class="r-title">WoVR: World Models as Reliable Simulators for Post-Training VLA Policies with RL</span></a>. <span class="r-venue">2026. arXiv:2602.13977.</span></li>
+<li id="ref-51">SIMA Team (Google DeepMind). <a href="https://arxiv.org/abs/2512.04797"><span class="r-title">SIMA 2: A Generalist Embodied Agent for Virtual Worlds</span></a>. <span class="r-venue">2025. arXiv:2512.04797.</span></li>
+<li id="ref-52">C. Li et al.. <a href="https://arxiv.org/abs/2503.09595"><span class="r-title">PISA Experiments: Exploring Physics Post-Training for Video Diffusion Models by Watching Stuff Drop</span></a>. <span class="r-venue">ICML, 2025. arXiv:2503.09595.</span></li>
+<li id="ref-53">M.-Q. Le et al.. <a href="https://arxiv.org/abs/2512.00425"><span class="r-title">What about Gravity in Video Generation? Post-Training Newton's Laws with Verifiable Rewards (NewtonRewards)</span></a>. <span class="r-venue">2025. arXiv:2512.00425.</span></li>
+</ol>
+
+<div class="r-group">Latent world models &amp; counterpoints</div>
+<ol>
+<li id="ref-54">M. Assran et al. (Meta FAIR). <a href="https://arxiv.org/abs/2506.09985"><span class="r-title">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</span></a>. <span class="r-venue">2025. arXiv:2506.09985.</span></li>
+<li id="ref-55">Z. Kang et al.. <a href="https://arxiv.org/abs/2610.30814"><span class="r-title">DRILL: Training World Models to Improve Policies, Not Predict Pixels</span></a>. <span class="r-venue">2026. arXiv:2610.30814.</span></li>
+</ol>
+
 <h3 class="cite-h"><span>Cite this essay</span> <button class="cite-copy" id="cite-copy" type="button">Copy BibTeX</button></h3>
 <pre><code id="cite-bib">@misc{choudhary2026multimodalmind,
   author       = {Siddharth Choudhary},
@@ -1344,11 +1394,11 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
 (function () {
   var stages = [
     { tag: 'Stage 1', title: 'Perceive', color: 'var(--m-video)',
-      body: 'Video, audio, proprioception, and language stream in and are inferred into one unified representation. The model sees the glass, the table, its own hand position — all in the same space.' },
+      body: 'Video, audio, proprioception, and language stream in and are inferred into one unified representation. The model sees the glass, the table and its own hand position, all in the same space.' },
     { tag: 'Stage 2', title: 'Imagine', color: 'var(--m-image)',
       body: 'The model rolls out a mental video of the plan: the hand approaching, fingers closing, the predicted weight shift and contact forces. This multimodal imagination is the world model.' },
     { tag: 'Stage 3', title: 'Act', color: 'var(--m-action)',
-      body: 'Conditioned on the imagined plan, the model emits motor commands that close the grasp. The world changes, fresh percepts arrive — and the loop returns to Perceive.' }
+      body: 'Conditioned on the imagined plan, the model emits motor commands that close the grasp. The world changes, fresh percepts arrive, and the loop returns to Perceive.' }
   ];
   var cx = 140, cy = 140, R = 86, nodeR = 40;
   var pos = stages.map(function (_, i) {
@@ -1562,16 +1612,16 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
   var stages = [
     { n: 'Stage 1', name: 'MM Understanding',
       states: { understand: 'train', image: 'none', video: 'none', audio: 'none', action: 'none' },
-      note: 'Autoregressive next-token prediction over interleaved text, image, video, and audio tokens builds a strong perceptual prior. Only the understanding expert learns — its Q/K/V, output projection, FFN, and norms. There is nothing to freeze yet. This is the foundation every later stage stands on.' },
+      note: 'Autoregressive next-token prediction over interleaved text, image, video, and audio tokens builds a strong perceptual prior. Only the understanding expert learns: its Q/K/V, output projection, FFN, and norms. There is nothing to freeze yet. Every later stage builds on this one.' },
     { n: 'Stage 2', name: 'Image Generation',
       states: { understand: 'frozen', image: 'train', video: 'none', audio: 'none', action: 'none' },
       note: 'The image-generation expert is added and learns to synthesize pixels conditioned on the understood context. The understanding backbone is frozen, so generation training cannot erode hard-won perception.' },
     { n: 'Stage 3', name: 'Video / Audio Gen',
       states: { understand: 'frozen', image: 'frozen', video: 'train', audio: 'train', action: 'none' },
-      note: 'Video and audio experts are added. The video expert is initialized from the image expert and extends its spatial priors into time; audio learns the sound stream. Understanding and the image expert stay frozen — the video expert reads their knowledge through global attention without disturbing it.' },
+      note: 'Video and audio experts are added. The video expert is initialized from the image expert and extends its spatial priors into time; audio learns the sound stream. Understanding and the image expert stay frozen; the video expert reads their knowledge through global attention without changing it.' },
     { n: 'Stage 4', name: 'Action Generation',
       states: { understand: 'frozen', image: 'frozen', video: 'frozen', audio: 'frozen', action: 'train' },
-      note: 'Finally the action expert learns to turn the imagined rollout — predicted video, proprioception, contact forces — into motor commands, keyboard/mouse, or steering. Everything earlier is frozen; reading from a fixed world model, the model becomes an agent.' }
+      note: 'Finally the action expert learns to turn the imagined rollout (predicted video, proprioception, contact forces) into motor commands, keyboard/mouse input, or steering. Everything earlier is frozen; reading from a fixed world model, the model becomes an agent.' }
   ];
   var tabsEl = document.getElementById('stage-tabs');
   var expertsEl = document.getElementById('stage-experts');
@@ -1731,7 +1781,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
   // routes keyed by sorted-input-set + output
   var routes = [
     // → text  (understanding / "Perceive" read out as language)
-    { in: ['text'], out: 'text', task: 'Language modeling', desc: 'Chat and reasoning over text — the classic LLM.' },
+    { in: ['text'], out: 'text', task: 'Language modeling', desc: 'Chat and reasoning over text: the classic LLM.' },
     { in: ['image'], out: 'text', task: 'Image understanding', desc: 'Caption an image or answer questions about it.' },
     { in: ['image', 'text'], out: 'text', task: 'Visual question answering', desc: 'Answer a question about an image.' },
     { in: ['video'], out: 'text', task: 'Video understanding', desc: 'Describe or reason over a clip.' },
@@ -1739,7 +1789,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
     { in: ['audio'], out: 'text', task: 'Speech & audio understanding', desc: 'Transcription (ASR) and reasoning over sound.' },
     { in: ['audio', 'text'], out: 'text', task: 'Spoken question answering', desc: 'Answer a spoken question, or follow a written prompt about audio.' },
     { in: ['audio', 'video'], out: 'text', task: 'Audiovisual understanding', desc: 'Reason over picture and sound together.' },
-    { in: ['image', 'video'], out: 'text', task: 'Visual grounding', desc: 'Relate a reference image to a clip — find it, track it, describe it.' },
+    { in: ['image', 'video'], out: 'text', task: 'Visual grounding', desc: 'Relate a reference image to a clip: find it, track it, describe it.' },
     { in: ['action', 'video'], out: 'text', task: 'Action captioning', desc: 'Describe what an agent did and why, from frames and the actions taken.' },
     { in: ['audio', 'image', 'text'], out: 'text', task: 'Multimodal assistant', desc: 'Answer questions grounded in image, audio, and text at once.' },
     // → image
@@ -1747,7 +1797,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
     { in: ['image'], out: 'image', task: 'Image-to-image', desc: 'Restyle, upscale, or segment an existing image.' },
     { in: ['image', 'text'], out: 'image', task: 'Instructed image editing', desc: 'Edit or inpaint an image from a text instruction.' },
     { in: ['video'], out: 'image', task: 'Frame synthesis', desc: 'Pull or synthesize a representative still from a clip.' },
-    { in: ['audio'], out: 'image', task: 'Audio-to-image', desc: 'Visualize sound — e.g. a scene matching what is heard.' },
+    { in: ['audio'], out: 'image', task: 'Audio-to-image', desc: 'Visualize sound, e.g. a scene matching what is heard.' },
     { in: ['audio', 'text'], out: 'image', task: 'Album / cover art', desc: 'Generate an image from music plus a prompt.' },
     // → video
     { in: ['text'], out: 'video', task: 'Text-to-video generation', desc: 'Generate a clip from a prompt.' },
@@ -1756,7 +1806,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
     { in: ['video'], out: 'video', task: 'Video prediction', desc: 'Continue a clip / predict the next frames.' },
     { in: ['text', 'video'], out: 'video', task: 'Video editing', desc: 'Re-edit an existing clip from an instruction.' },
     { in: ['action', 'video'], out: 'video', task: 'World simulation', desc: 'Current frames plus an action → the next frames. This is the learned world model.' },
-    { in: ['audio', 'image'], out: 'video', task: 'Audio-driven avatar', desc: 'Animate a portrait to speech — talking-head generation.' },
+    { in: ['audio', 'image'], out: 'video', task: 'Audio-driven avatar', desc: 'Animate a portrait to speech (talking-head generation).' },
     { in: ['audio', 'text'], out: 'video', task: 'Music video generation', desc: 'Generate a clip synced to audio and a prompt.' },
     // → audio
     { in: ['text'], out: 'audio', task: 'Text-to-speech / audio generation', desc: 'Speak text, or generate music and sound.' },
@@ -1768,7 +1818,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
     { in: ['image'], out: 'audio', task: 'Image-to-audio', desc: 'Generate the ambience or sound a scene would make.' },
     // → action  (the "Act" stage)
     { in: ['text'], out: 'action', task: 'Tool use', desc: 'Call tools or APIs to accomplish a text goal.' },
-    { in: ['image'], out: 'action', task: 'Reactive control', desc: 'Map a single observation to an action — a one-shot, reactive policy.' },
+    { in: ['image'], out: 'action', task: 'Reactive control', desc: 'Map a single observation to an action: a one-shot, reactive policy.' },
     { in: ['image', 'text'], out: 'action', task: 'GUI / tool use', desc: 'From a screenshot and a goal, click and type to operate software.' },
     { in: ['video'], out: 'action', task: 'Computer use · game playing · driving', desc: 'Watch a screen or the road and emit keyboard/mouse or steering. One signature, many embodiments.' },
     { in: ['text', 'video'], out: 'action', task: 'Robotics', desc: 'Camera feed plus an instruction → motor commands (instruction-following manipulation or driving to a destination).' },
@@ -1809,7 +1859,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
       else if (has.audio) name = 'Audio analytics';
       else if (has.image) name = 'Visual analytics';
       else name = 'Text reasoning';
-      return { task: name, desc: 'Read ' + phrase + ' and produce language — descriptions, answers, or structured reports.', potential: true };
+      return { task: name, desc: 'Read ' + phrase + ' and produce language: descriptions, answers, or structured reports.', potential: true };
     }
     if (out === 'image') {
       if (has.action) name = 'Outcome visualization';
@@ -1986,7 +2036,7 @@ y \sim p_\theta\big(y \mid x_1, x_2, \dots, x_k\big)
 
   function info(p) {
     if (p < warmEnd) return { ph: 'Warm-up', sub: 'LR ramping up to its peak', data: 'Understanding — text · image · video · audio', tr: 'Understanding expert' };
-    if (p < und)     return { ph: 'Constant LR', sub: 'First 50% of CLR — understanding only', data: 'Understanding — text · image · video · audio', tr: 'Understanding expert' };
+    if (p < und)     return { ph: 'Constant LR', sub: 'First 50% of CLR: understanding only', data: 'Understanding — text · image · video · audio', tr: 'Understanding expert' };
     if (p < imgEnd)  return { ph: 'Constant LR', sub: 'Image generation introduced', data: '+ text→image generation pairs', tr: 'Image expert · understanding frozen' };
     if (p < vaEnd)   return { ph: 'Constant LR', sub: 'Video & audio generation', data: '+ video / audio generation', tr: 'Video · Audio experts · earlier frozen' };
     if (p < clrEnd)  return { ph: 'Constant LR', sub: 'Action generation', data: '+ action / trajectory data', tr: 'Action expert · earlier frozen' };
